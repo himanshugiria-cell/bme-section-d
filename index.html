@@ -308,13 +308,12 @@ h2 { font-weight: 600; }
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BME Section D">
 <link rel="stylesheet" href="./pwa.css">
+<link rel="stylesheet" href="./course.css">
 <script defer src="./pwa.js"></script>
 </head>
 <body>
 <div class="wrap">
-  <aside class="exam-banner" aria-label="Exam announcement"><strong>Open Book Test starts on 3 December 2026</strong></aside>
-
-  <div class="topbar">
+  <div class="topbar"><div class="wordmark"><b>PIET</b><span>Department of Applied Sciences</span></div>
     <button type="button" class="install-btn" id="installApp" aria-haspopup="dialog" aria-controls="installHelp" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>
       Install app
@@ -327,34 +326,18 @@ h2 { font-weight: 600; }
   <p id="appUpdate" class="pwa-status" role="status" hidden>An app update is ready. <button type="button" id="refreshApp">Refresh when ready</button></p>
 
   <header class="titleblock">
-    <div class="tb-main">
-      <h1>Basic Mechanical Engineering</h1>
-      <p>Lecture slides, student notes, assignments and quizzes for B.Tech. first year, Section D.</p>
+    <div class="tb-main"><p class="course-label">B.Tech. first year &nbsp; / &nbsp; Section D</p>
+      <h1>Basic Mechanical<br>Engineering</h1>
+      <p class="byline">Himanshu Giria <span>·</span> 261ME3-08 / 262ME3-08</p>
     </div>
-    <dl class="tb-meta">
-      <div><dt>Course code</dt><dd>261ME3-08 / 262ME3-08</dd></div>
-      <div><dt>Faculty</dt><dd>Himanshu Giria</dd></div>
-      <div><dt>Institute</dt><dd>PIET, Department of Applied Sciences</dd></div>
-    </dl>
+    <figure class="drawing"><img src="./assets/spur-gear.png" width="540" height="330" alt="Exploded mechanical drawing of a spur gear and shaft"><figcaption>Spur gear &amp; shaft assembly</figcaption></figure>
   </header>
 
-  <div class="search">
+  <div class="library-head"><h2>Course library</h2><div class="search">
     <label for="q" class="sr">Search all files</label>
-    <input id="q" type="search" placeholder="Search all files, for example pump or lecture 12" autocomplete="off" enterkeyhint="search">
+    <input id="q" type="search" placeholder="Find a lecture, topic or file…" autocomplete="off" enterkeyhint="search">
   </div>
-
-  <section id="notices" class="notices" aria-label="Notices" hidden></section>
-
-  <section class="notices" aria-labelledby="teaching-feedback">
-    <h2 id="teaching-feedback">What's your feedback?</h2>
-    <p>What helped you learn in BME class? What could I do differently? <a href="https://docs.google.com/forms/d/e/1FAIpQLSfEgEA5e8-QxY1uFKBHGnFptkQpMDMTJIoaVZsGO6s0SeBOjQ/viewform">Share anonymous feedback on my teaching</a> in English or Hindi. The form takes about three minutes.</p>
-  </section>
-
-  <section class="notices" aria-labelledby="obt-reading">
-    <h2 id="obt-reading">Unit V open book test · suggested reading</h2>
-    <p>For thermodynamics and IC engines, see Chapters 1 and 6 of Pravin Kumar’s <cite>Basic Mechanical Engineering</cite> (2nd edition). <a href="https://www.pearsoned.co.in/prc/book/pravin-kumar-basic-mechanical-engineering-2e--2/9789386873293">View the Pearson book listing</a> or check the Central Library for a copy.</p>
-    <p>For electric and hybrid vehicle basics, see the <a href="https://nptel.ac.in/courses/108103009">IIT Guwahati course on NPTEL</a>.</p>
-  </section>
+  </div>
 
   <div class="tabs" role="tablist" aria-label="Sections">
     <button type="button" role="tab" class="tab" id="tab-study" data-tab="study" aria-controls="panel-study">Study material</button>
@@ -363,14 +346,27 @@ h2 { font-weight: 600; }
     <button type="button" role="tab" class="tab" id="tab-info" data-tab="info" aria-controls="panel-info">Course info</button>
   </div>
 
-  <main>
+  <div class="workspace"><main>
     <noscript><p class="empty">This page needs JavaScript to list the files. Please turn it on or try another browser.</p></noscript>
     <section id="panel-study" role="tabpanel" aria-labelledby="tab-study"></section>
     <section id="panel-assign" role="tabpanel" aria-labelledby="tab-assign" hidden></section>
     <section id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></section>
     <section id="panel-info" role="tabpanel" aria-labelledby="tab-info" hidden></section>
     <section id="panel-search" aria-live="polite" hidden></section>
-  </main>
+  </main><aside class="rail" aria-label="Class notices and resources">  <section id="notices" class="notices" aria-label="Notices" hidden></section>
+
+  <section class="notices" aria-labelledby="teaching-feedback">
+    <h2 id="teaching-feedback">Teaching feedback</h2>
+    <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSfEgEA5e8-QxY1uFKBHGnFptkQpMDMTJIoaVZsGO6s0SeBOjQ/viewform">Share anonymous feedback on my teaching</a> in English or Hindi. The form takes about three minutes.</p>
+  </section>
+
+  <section class="notices" aria-labelledby="obt-reading">
+    <h2 id="obt-reading">Unit V reading</h2>
+    <p>For thermodynamics and IC engines, see Chapters 1 and 6 of Pravin Kumar’s <cite>Basic Mechanical Engineering</cite> (2nd edition). <a href="https://www.pearsoned.co.in/prc/book/pravin-kumar-basic-mechanical-engineering-2e--2/9789386873293">View the Pearson book listing</a> or check the Central Library for a copy.</p>
+    <p>For electric and hybrid vehicle basics, see the <a href="https://nptel.ac.in/courses/108103009">IIT Guwahati course on NPTEL</a>.</p>
+  </section>
+
+</aside></div>
 
   <footer id="foot"></footer>
 </div>
@@ -473,8 +469,8 @@ const FILES = [
   { type:'slides', unit:5, no:21, title:'Gas laws and entropy',                 kb:51, added:'2026-09-19', file:'1yA-_hlHb6bLg8pUA7v_l9w87tTfyQ5z8' },
   { type:'slides', unit:5, no:22, title:'Laws of thermodynamics',               kb:51, added:'2026-09-19', file:'120-4bDhn_i9r0Mu51C74-X0J5aCsxYcp' },
   { type:'slides', unit:5, no:23, title:'IC engines: introduction and components', kb:48, added:'2026-11-30', url:'./slides/IC_Engines_Lecture_23.pptx', download:'./slides/IC_Engines_Lecture_23.pptx' },
-  { type:'slides', unit:5, no:24, title:'SI and CI engine working',             kb:52, added:'2026-09-19', file:'1SNF3psheAg_lH408Xq8FduCLoukFmhXy' },
-  { type:'slides', unit:5, no:25, title:'Electric and hybrid vehicles',         kb:52, added:'2026-09-19', file:'1apHpajIfUd8uHUpRO0oIHYrtqf5S8W2M' },
+  { type:'slides', unit:5, no:24, title:'SI and CI engine working', kb:1017, added:'2026-11-30', url:'./slides/IC_Engines_Lecture_24.pptx', download:'./slides/IC_Engines_Lecture_24.pptx' },
+  { type:'slides', unit:5, no:25, title:'Electric and hybrid vehicles', kb:73, added:'2026-11-30', url:'./slides/Electric_and_Hybrid_Vehicles_Lecture_25.pptx', download:'./slides/Electric_and_Hybrid_Vehicles_Lecture_25.pptx' },
   { type:'notes',  unit:5, title:'Unit V student notes',                        kb:17, added:'2026-09-19', file:'1NlldCeNeNmZQYVyx8kDtHMaXG0aavSqO' },
 
   // ---- Quizzes (Google Forms) ----
@@ -500,6 +496,7 @@ const ASSIGNMENTS = [
    Example: { date:'2026-09-25', text:'Unit III quiz in class on Friday.', until:'2026-09-26', link:'', linkText:'' }
    A notice disappears after its "until" date. */
 const ANNOUNCEMENTS = [
+  { date:'2026-11-30', text:'The open book test starts on 3 December 2026. See the Unit V reading list for preparation.', until:'2026-12-03', link:'#obt-reading', linkText:'Reading list' },
   { date:'2026-11-25', text:'Assignment 5 for Unit V (Thermodynamics and IC Engines) is available in the combined assignment document.', until:'', link:'https://drive.google.com/file/d/1xEtnJbreBgcfAoipnmi3_E8RTEdpFbdH/view', linkText:'Open combined assignments' },
   { date:'2026-11-16', text:'Assignment 4 for Unit IV covers belt drives and gear trains.', until:'', link:'./assignments/assignment-4.pdf', linkText:'Open Assignment 4' },
   { date:'2026-10-25', text:'Assignment 3 for Unit III is now available. Use the Unit III study guide and Lectures 1–5 alongside it.', until:'', link:'https://drive.google.com/file/d/1Y4zc8TwYy-DoByU36OxaE3GBWmqReLZw/view', linkText:'Open Assignment 3' },
@@ -531,6 +528,10 @@ const COURSE = {
     { title: 'Video recommended in the syllabus (YouTube)', url: 'https://www.youtube.com/watch?v=WKeXnD3dtug' }
   ]
 };
+
+// Set a new term ID when publishing the next cohort's dates and assignments.
+const TERM_ID = '2026-section-d';
+const trackerKey = TERM_ID === '2026-section-d' ? 'bme-d-done' : 'bme-d-done-' + TERM_ID;
 
 const NEW_DAYS = 3; // how many days a file keeps its "New" tag
 
@@ -583,7 +584,7 @@ function contextLabel(it, ctx) {
 
 /* ---------- state ---------- */
 function loadDone() {
-  try { return new Set(JSON.parse(store.get('bme-d-done') || '[]')); } catch (e) { return new Set(); }
+  try { return new Set(JSON.parse(store.get(trackerKey) || '[]')); } catch (e) { return new Set(); }
 }
 const state = { tab: 'study', filter: 'all', q: '', open: new Set(), done: loadDone() };
 
@@ -683,7 +684,7 @@ function renderStudy() {
 /* ---------- Assignments tab ---------- */
 function dueInfo(a, done) {
   if (!a.due) return { cls: 'none', text: 'Submission date not announced yet' };
-  const n = daysFromToday(a.due), when = fmtDay(a.due) + ' ' + a.due.slice(0, 4);
+  const n = daysFromToday(a.due), when = parseDay(a.due).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
   if (n < 0) return { cls: 'late', text: 'Deadline passed: ' + when };
   if (n === 0) return { cls: 'soon', text: 'Due today' };
   if (n === 1) return { cls: 'soon', text: 'Due tomorrow' };
@@ -700,9 +701,8 @@ function renderAssign() {
   const pub = publishedAssignments();
   let h = '<p class="lede">One assignment sheet for each unit. Tick "Completed (my tracker)" for your own records. This does not submit your assignment or confirm faculty checking. Ticks are saved on this device only; your faculty cannot see them. Follow the submission instructions given in class. If you missed a deadline, ask your faculty about late submission.</p>';
   if (!pub.length) return h + '<p class="empty">No assignments posted yet. Check back soon.</p>';
-  h += pub.slice().sort((a, b) => Number(b.no === 5) - Number(a.no === 5)).map(a => {
+  h += pub.slice().sort((a, b) => a.no - b.no).map(a => {
     const done = state.done.has(a.no), d = dueInfo(a, done), f = assignmentAsFile(a), u = unitOf(a.unit);
-    const collapsed = a.no < 5;
     const content = '<p class="assign-meta">Unit ' + u.roman + ', ' + a.questions + ' questions.</p>' +
       '<div class="assign-actions">' +
       '<a class="btn btn-primary" href="' + esc(viewUrl(f)) + '" target="_blank" rel="noopener noreferrer">' + (f.fmt === 'DOCX' ? 'Open combined assignments' : 'Open PDF') + '</a>' +
@@ -710,8 +710,7 @@ function renderAssign() {
       '<label class="check"><input type="checkbox" data-done="' + a.no + '"' + (done ? ' checked' : '') + '> Completed (my tracker)</label>' +
       '</div>';
     const heading = '<h3>Assignment ' + a.no + '</h3><span class="assign-sub">' + esc(a.title) + (isNew(a) ? '<span class="badge-new">New</span>' : '') + '</span><span class="due due-' + d.cls + '">' + esc(d.text) + '</span>';
-    if (collapsed) return '<details class="assign assign-collapsed' + (done ? ' is-done' : '') + '"><summary>' + heading + '</summary>' + content + '</details>';
-    return '<article class="assign' + (a.no === 5 ? ' assign-featured' : '') + (done ? ' is-done' : '') + '"><div class="assign-top">' + heading + '</div>' + content + '</article>';
+    return '<details class="assign assign-collapsed' + (done ? ' is-done' : '') + '"><summary>' + heading + '</summary>' + content + '</details>';
   }).join('');
   return h;
 }
@@ -763,21 +762,21 @@ function renderSearch() {
 /* ---------- notices + footer ---------- */
 function renderNotices() {
   const el = $('#notices');
-  const act = ANNOUNCEMENTS.filter(a => !a.until || daysFromToday(a.until) >= 0)
+  const act = ANNOUNCEMENTS.filter(a => daysFromToday(a.date) <= 0 && (a.until ? daysFromToday(a.until) >= 0 : daysFromToday(a.date) >= -30))
     .sort((a, b) => b.date.localeCompare(a.date))
     .slice(0, 1);
   el.hidden = !act.length;
   if (!act.length) return;
   el.innerHTML = '<h2>Class update</h2><ul>' + act.map(a =>
     '<li class="notice"><time datetime="' + esc(a.date) + '">' + fmtDay(a.date) + '</time><span>' + esc(a.text) +
-    (a.link ? ' <a href="' + esc(a.link) + '" target="_blank" rel="noopener noreferrer">' + esc(a.linkText || 'Open') + '</a>' : '') +
+    (a.link ? ' <a href="' + esc(a.link) + '">' + esc(a.linkText || 'Open') + '</a>' : '') +
     '</span></li>').join('') + '</ul>';
 }
 function renderFoot() {
   const all = FILES.filter(isVisible).concat(publishedAssignments()).map(x => x.added).filter(Boolean).sort();
   const last = all.length ? all[all.length - 1] : null;
-  $('#foot').innerHTML = (last ? 'Latest file upload: ' + fmtDay(last) + ' ' + last.slice(0, 4) + '. ' : '') +
-    'Site revised 25 Oct 2026. Materials open on this site or in Google Drive; quizzes open in Google Forms. If you have trouble opening a file, tell me in class or email me at <a href="mailto:himanshu.giria@poornima.org">himanshu.giria@poornima.org</a>. Mention which file it was and what error appeared; a screenshot would help.';
+  $('#foot').innerHTML = (last ? 'Latest file upload: ' + parseDay(last).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}) + '. ' : '') +
+    'Materials open on this site or in Google Drive; quizzes open in Google Forms. If you have trouble opening a file, tell me in class or email me at <a href="mailto:himanshu.giria@poornima.org">himanshu.giria@poornima.org</a>. Mention which file it was and what error appeared; a screenshot would help.';
 }
 
 /* ---------- render everything ---------- */
@@ -837,7 +836,7 @@ document.addEventListener('change', function (e) {
   if (!e.target.matches('[data-done]')) return;
   const n = +e.target.dataset.done;
   e.target.checked ? state.done.add(n) : state.done.delete(n);
-  store.set('bme-d-done', JSON.stringify(Array.from(state.done)));
+  store.set(trackerKey, JSON.stringify(Array.from(state.done)));
   render();
 });
 
@@ -882,7 +881,7 @@ themeBtn.addEventListener('click', function () {
   const h = (location.hash || '').replace('#', '');
   const found = Object.keys(HASH).find(k => HASH[k] === h);
   if (found) state.tab = found;
-  state.open.add(4);
+
   syncThemeBtn();
   renderNotices();
   renderFoot();

@@ -1,12 +1,12 @@
 /* Only this public BME website is cached. Google Drive and Forms are never cached. */
 'use strict';
 const CACHE_PREFIX = 'bme-section-d-shell-';
-const CACHE = CACHE_PREFIX + '2026-11-16-assignment-4-v1';
+const CACHE = CACHE_PREFIX + '2026-11-30-course-library-v1';
 const BASE = new URL('./', self.location.href);
 const HOME = new URL('./', BASE).href;
 const OFFLINE = new URL('offline.html', BASE).href;
 const SHELL = [
-  './', './offline.html', './manifest.webmanifest', './pwa.css', './pwa.js',
+  './', './offline.html', './manifest.webmanifest', './pwa.css', './pwa.js', './course.css', './assets/spur-gear.png',
   './icons/bme-192.png', './icons/bme-512.png', './icons/bme-maskable-512.png',
   './icons/apple-touch-icon.png'
 ].map(path => new URL(path, BASE).href);
