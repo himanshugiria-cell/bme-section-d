@@ -472,7 +472,7 @@ const FILES = [
   { type:'slides', unit:5, no:20, title:'Thermodynamic systems and properties', kb:52, added:'2026-09-19', file:'1G7RsD9m_6RfB7Gdfp_5IhZM0p-qCcbeZ' },
   { type:'slides', unit:5, no:21, title:'Gas laws and entropy',                 kb:51, added:'2026-09-19', file:'1yA-_hlHb6bLg8pUA7v_l9w87tTfyQ5z8' },
   { type:'slides', unit:5, no:22, title:'Laws of thermodynamics',               kb:51, added:'2026-09-19', file:'120-4bDhn_i9r0Mu51C74-X0J5aCsxYcp' },
-  { type:'slides', unit:5, no:23, title:'IC engines: introduction and components', kb:52, added:'2026-09-19', file:'12ZdOkjtgd3VmorrwSswKEmQsRuI_TpXX' },
+  { type:'slides', unit:5, no:23, title:'IC engines: introduction and components', kb:48, added:'2026-11-30', url:'./slides/IC_Engines_Lecture_23.pptx', download:'./slides/IC_Engines_Lecture_23.pptx' },
   { type:'slides', unit:5, no:24, title:'SI and CI engine working',             kb:52, added:'2026-09-19', file:'1SNF3psheAg_lH408Xq8FduCLoukFmhXy' },
   { type:'slides', unit:5, no:25, title:'Electric and hybrid vehicles',         kb:52, added:'2026-09-19', file:'1apHpajIfUd8uHUpRO0oIHYrtqf5S8W2M' },
   { type:'notes',  unit:5, title:'Unit V student notes',                        kb:17, added:'2026-09-19', file:'1NlldCeNeNmZQYVyx8kDtHMaXG0aavSqO' },
@@ -566,7 +566,7 @@ function parseId(s) {
   return m ? m[1] : s.trim();
 }
 const viewUrl = it => it.url || ('https://drive.google.com/file/d/' + parseId(it.file) + '/view');
-const dlUrl = it => (it.type === 'assignment' && it.url) || 'https://drive.google.com/uc?export=download&id=' + parseId(it.file);
+const dlUrl = it => it.download || (it.type === 'assignment' && it.url) || 'https://drive.google.com/uc?export=download&id=' + parseId(it.file);
 const fmtOf = it => it.fmt || ({ slides: 'PPTX', notes: 'PDF', assignment: 'PDF', quiz: 'FORM' }[it.type] || 'FILE');
 const sizeText = kb => kb >= 1000 ? (kb / 1000).toFixed(1) + ' MB' : kb + ' KB';
 
