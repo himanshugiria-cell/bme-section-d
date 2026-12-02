@@ -487,7 +487,7 @@ const FILES = [
 const ASSIGNMENTS = [
   { no:1, unit:1, title:'Fundamentals, Robotics and Materials',      questions:8, due:'2026-09-17', kb:66,  added:'2026-09-22', file:'1UzFpyufD_EMrXtb8VoVtAhbh3cxPyJ3j', published:true },
   { no:2, unit:2, title:'Manufacturing Processes',                    questions:8, due:'2026-09-30', kb:66,  added:'2026-09-22', file:'12YnjMRyzp6OQp6P5dFa5hRt2drAlBg4O', published:true },
-  { no:3, unit:3, title:'Pumps, Refrigeration and Air Conditioning',  questions:8, due:'2026-11-16', kb:3,  added:'2026-10-25', file:'1Y4zc8TwYy-DoByU36OxaE3GBWmqReLZw', published:true },
+  { no:3, unit:3, solution:'./assignments/assignment-3-hindi-solutions.pdf', title:'Pumps, Refrigeration and Air Conditioning',  questions:8, due:'2026-11-16', kb:3,  added:'2026-10-25', file:'1Y4zc8TwYy-DoByU36OxaE3GBWmqReLZw', published:true },
   { no:4, unit:4, title:'Transmission of Power',                      questions:5, due:'2026-11-24', kb:219, added:'2026-11-16', url:'./assignments/assignment-4.pdf', published:true },
   { no:5, unit:5, title:'Thermodynamics and IC Engines', questions:5, due:'2026-12-04', instructions:'Submit your assignment only in Room B08 (Workshop). Collect your copy from the same room at least 48 hours after submission.', added:'', url:'https://drive.google.com/file/d/1xEtnJbreBgcfAoipnmi3_E8RTEdpFbdH/view', fmt:'DOCX', published:true }
 ];
@@ -708,6 +708,7 @@ function renderAssign() {
       '<div class="assign-actions">' +
       '<a class="btn btn-primary" href="' + esc(viewUrl(f)) + '" target="_blank" rel="noopener noreferrer">' + (f.fmt === 'DOCX' ? 'Open combined assignments' : 'Open PDF') + '</a>' +
       (f.fmt === 'DOCX' ? '' : '<a class="btn" href="' + esc(dlUrl(f)) + '" rel="noopener noreferrer" aria-label="Download assignment ' + a.no + ' PDF">Download</a>') +
+      (a.solution ? '<a class="btn" href="' + esc(a.solution) + '" target="_blank" rel="noopener noreferrer">Hindi solutions (PDF)</a>' : '') +
       '<label class="check"><input type="checkbox" data-done="' + a.no + '"' + (done ? ' checked' : '') + '> Completed (my tracker)</label>' +
       '</div>';
     const heading = '<h3>Assignment ' + a.no + '</h3><span class="assign-sub">' + esc(a.title) + (isNew(a) ? '<span class="badge-new">New</span>' : '') + '</span><span class="due due-' + d.cls + '">' + esc(d.text) + '</span>';
