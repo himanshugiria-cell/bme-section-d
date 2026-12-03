@@ -472,6 +472,7 @@ const FILES = [
   { type:'slides', unit:5, no:24, title:'SI and CI engine working', kb:1017, added:'2026-11-30', url:'./slides/IC_Engines_Lecture_24.pptx', download:'./slides/IC_Engines_Lecture_24.pptx' },
   { type:'slides', unit:5, no:25, title:'Electric and hybrid vehicles', kb:73, added:'2026-11-30', url:'./slides/Electric_and_Hybrid_Vehicles_Lecture_25.pptx', download:'./slides/Electric_and_Hybrid_Vehicles_Lecture_25.pptx' },
   { type:'notes',  unit:5, title:'Unit V student notes',                        kb:17, added:'2026-09-19', file:'1NlldCeNeNmZQYVyx8kDtHMaXG0aavSqO' },
+  { type:'interactive', unit:5, title:'Interactive Learning — IC Engines and Hybrid Vehicles', fmt:'WEB', added:'2026-12-03', url:'https://bme-section-d-unit-v-engines.helpfulgear2.chatgpt.site/' },
 
   // ---- Quizzes (Google Forms) ----
   { type:'quiz', title:'Units I & II: Mid-term Revision — 15 questions', added:'2026-10-03', url:'https://forms.gle/UpExVCr2re2QYAJd6' },
@@ -558,8 +559,8 @@ const isNew = it => { if (!it.added) return false; const ago = -daysFromToday(it
 const isVisible = it => it.hidden !== true;
 
 const unitOf = n => UNITS.find(u => u.n === n);
-const TYPE_LABEL = { slides: 'Lecture slides', notes: 'Student notes', assignment: 'Assignment', quiz: 'Quiz', syllabus: 'Syllabus' };
-const TYPE_ORDER = { syllabus: 0, slides: 1, notes: 2, assignment: 3, quiz: 4 };
+const TYPE_LABEL = { slides: 'Lecture slides', notes: 'Student notes', assignment: 'Assignment', quiz: 'Quiz', syllabus: 'Syllabus', interactive: 'Interactive learning' };
+const TYPE_ORDER = { syllabus: 0, slides: 1, notes: 2, assignment: 3, quiz: 4, interactive: 2.5 };
 
 function parseId(s) {
   s = String(s || '');
@@ -597,6 +598,8 @@ function rowHTML(it, ctx) {
   if (it.added) meta.push('Added ' + fmtDay(it.added));
   const action = it.type === 'quiz'
     ? '<a class="btn btn-primary" href="' + esc(open) + '" target="_blank" rel="noopener noreferrer">Open quiz</a>'
+    : it.type === 'interactive'
+    ? '<a class="row-dl" href="' + esc(open) + '" target="_blank" rel="noopener noreferrer">Open interactive site</a>'
     : f === 'HTML'
     ? '<a class="row-dl" href="' + esc(it.pdf || open) + '" target="_blank" rel="noopener noreferrer" aria-label="Open ' + esc(title) + '">' + (it.pdf ? 'PDF' : 'Open notes') + '</a>'
     : f === 'DOCX' && it.type === 'assignment'
@@ -644,9 +647,10 @@ function renderStudy() {
     '</div>';
 
   h += UNITS.map(u => {
-    const mine = FILES.filter(f => isVisible(f) && f.unit === u.n && (f.type === 'slides' || f.type === 'notes'));
+    const mine = FILES.filter(f => isVisible(f) && f.unit === u.n && (f.type === 'slides' || f.type === 'notes' || f.type === 'interactive'));
     const slides = mine.filter(f => f.type === 'slides').sort((a, b) => (a.no == null ? 999 : a.no) - (b.no == null ? 999 : b.no));
     const notes = mine.filter(f => f.type === 'notes');
+    const interactive = mine.filter(f => f.type === 'interactive');
     const mainSlides = slides.filter(f => !f.reference);
     const referenceSlides = slides.filter(f => f.reference);
     const mainNotes = notes.filter(f => !f.reference);
@@ -654,13 +658,16 @@ function renderStudy() {
     const anyNew = mine.some(isNew);
     const counts = !mine.length ? 'Nothing uploaded yet'
       : u.n === 3 ? mainSlides.length + ' current lessons, ' + referenceSlides.length + ' extra slides, ' + mainNotes.length + ' guide, ' + referenceNotes.length + ' extra notes'
-      : slides.length + ' slides, ' + notes.length + ' notes';
+      : slides.length + ' slides, ' + notes.length + ' notes' + (interactive.length ? ', ' + interactive.length + (interactive.length === 1 ? ' interactive resource' : ' interactive resources') : '');
 
     let body = '<p class="unit-topics">' + esc(u.topics) + ' (' + u.hours + ' lecture hours)</p>';
     if (STUDY_TOGETHER[u.n]) body += '<p class="unit-topics"><strong>Study together:</strong> ' + esc(STUDY_TOGETHER[u.n]) + '</p>';
     if (!mine.length) {
       body += '<p class="empty">Nothing has been uploaded for this unit yet.</p>';
     } else {
+      if (state.filter === 'all' && interactive.length) {
+        body += '<h3 class="grp">Interactive learning</h3><ul class="rows">' + interactive.map(f => rowHTML(f, 'unit')).join('') + '</ul>';
+      }
       if (state.filter !== 'notes') {
         body += mainSlides.length ? '<h3 class="grp">' + (u.n === 3 ? 'Current lecture slides' : 'Lecture slides') + '</h3><ul class="rows">' + mainSlides.map(f => rowHTML(f, 'unit')).join('') + '</ul>' : '';
         body += referenceSlides.length ? '<h3 class="grp">Earlier reference slides</h3><ul class="rows">' + referenceSlides.map(f => rowHTML(f, 'unit')).join('') + '</ul>' : '';
