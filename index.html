@@ -313,6 +313,19 @@ h2 { font-weight: 600; }
 }
 .exam-countdown strong { display: block; font-size: clamp(1.2rem, 4.5vw, 1.7rem); font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .exam-countdown span { display: block; font-size: .73rem; color: var(--muted); line-height: 1.3; margin-top: .17rem; }
+
+.exam-display-links {
+  display: flex; flex: 1 0 100%; flex-wrap: wrap; align-items: center; gap: .5rem .85rem;
+  border-top: 1px solid var(--card-line); padding-top: .75rem;
+}
+.exam-display-link {
+  display: inline-flex; align-items: center; min-height: 40px; padding: .35rem .7rem;
+  border: 1px solid var(--card-line); border-radius: 6px;
+  color: var(--accent); background: var(--surface); font-weight: 600; font-size: .9rem;
+  text-decoration: none;
+}
+.exam-display-link:hover { text-decoration: underline; }
+.exam-display-links p { margin: 0; color: var(--muted); font-size: .8rem; }
 @media (max-width: 560px) {
   .exam-banner { padding: .85rem .9rem; gap: .75rem; }
   .exam-countdown-region { flex-basis: 100%; }
@@ -366,6 +379,11 @@ h2 { font-weight: 600; }
         <div><strong id="obt-seconds">00</strong><span>Seconds</span></div>
       </div>
     </div>
+    <div class="exam-display-links" aria-label="Classroom display (staff only)">
+      <a class="exam-display-link" href="https://drive.google.com/file/d/1fWJmfUa4f-VFHynExQOMtUP-YHalEVPN/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">B04 seating plan (page 2)</a>
+      <a class="exam-display-link" id="obt-hindi-display" href="https://drive.google.com/file/d/1KxonztdkGnu9t9foAxhh3wq6GM4UA9Oy/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" hidden>Hindi question paper — display</a>
+      <p>Staff display: institute sign-in required.</p>
+    </div>
   </section>
 
 <script>
@@ -377,6 +395,7 @@ h2 { font-weight: 600; }
   const card = document.getElementById('obt-countdown-card');
   const timer = document.getElementById('obt-countdown');
   const status = document.getElementById('obt-status');
+  const hindiLink = document.getElementById('obt-hindi-display');
   const fields = ['days', 'hours', 'minutes', 'seconds'].map(part => document.getElementById('obt-' + part));
   let interval = null;
   let priorStatus = '';
@@ -387,16 +406,19 @@ h2 { font-weight: 600; }
     const now = Date.now();
     if (now >= ends) {
       card.hidden = true;
+      hindiLink.hidden = true;
       if (interval !== null) { clearInterval(interval); interval = null; }
       return;
     }
     card.hidden = false;
     if (now >= starts) {
       timer.hidden = true;
+      hindiLink.hidden = false;
       updateStatus('Open Book Test in progress');
       return;
     }
     timer.hidden = false;
+    hindiLink.hidden = true;
     updateStatus('Test starts in');
     // Round up so the timer never displays zero before the scheduled start.
     const remaining = Math.ceil((starts - now) / 1000);
