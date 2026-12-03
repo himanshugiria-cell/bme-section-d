@@ -10,7 +10,8 @@
   const requestedLanguage = new URLSearchParams(location.search).get('lang');
   let savedLanguage = null;
   try { savedLanguage = localStorage.getItem('bme-d-language'); } catch (e) {}
-  const isHindi = requestedLanguage === 'hi' || (requestedLanguage !== 'en' && savedLanguage === 'hi');
+  // Section D is a regional-language cohort; Hindi is the default on first visit.
+  const isHindi = requestedLanguage === 'hi' || (requestedLanguage !== 'en' && savedLanguage !== 'en');
   if (requestedLanguage === 'hi' || requestedLanguage === 'en') {
     try { localStorage.setItem('bme-d-language', requestedLanguage); } catch (e) {}
   }
