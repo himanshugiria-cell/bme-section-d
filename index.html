@@ -326,6 +326,28 @@ h2 { font-weight: 600; }
 }
 .exam-display-link:hover { text-decoration: underline; }
 .exam-display-links p { margin: 0; color: var(--muted); font-size: .8rem; }
+
+/* Exam seating and post-test solutions */
+.b04-seating {
+  margin: 2.5rem 0 0; padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--card-line); border-radius: 12px; background: var(--surface);
+  scroll-margin-top: 4.5rem;
+}
+.b04-seating h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
+.b04-seating p { margin: .35rem 0 .75rem; color: var(--muted); }
+.b04-board { text-align: center; padding: .55rem; margin: .9rem 0 .45rem; font-weight: 700; letter-spacing: .045em; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--card-line); border-radius: 5px; }
+.b04-table { border-collapse: collapse; width: 100%; table-layout: fixed; text-align: center; }
+.b04-table th, .b04-table td { border: 1px solid var(--card-line); padding: clamp(.3rem, 1vw, .65rem) .08rem; }
+.b04-table thead th, .b04-table tbody th { background: var(--accent-soft); color: var(--ink); font-weight: 600; font-size: clamp(.72rem, 1.65vw, 1.05rem); line-height: 1.3; }
+.b04-table thead th:first-child { width: 12%; }
+.b04-table td { font-weight: 600; font-size: clamp(.95rem, 2.7vw, 1.65rem); font-variant-numeric: tabular-nums; line-height: 1.25; }
+.b04-table td.unused-seat { color: var(--faint); background: var(--hover-surface); font-weight: 400; }
+.b04-seating .b04-legend { font-size: .9rem; margin-top: .85rem; line-height: 1.45; }
+.b04-seating .b04-links { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; font-size: .9rem; }
+.obt-answers-banner { margin-top: 1rem; padding: 1rem 1.25rem; border: 1px solid var(--card-line); border-left: 4px solid var(--accent); border-radius: 9px; background: var(--accent-soft); }
+.obt-answers-banner h2 { font-size: 1.25rem; margin: .25rem 0; }
+.obt-answers-banner p { margin: .3rem 0 .65rem; color: var(--muted); }
+
 @media (max-width: 560px) {
   .exam-banner { padding: .85rem .9rem; gap: .75rem; }
   .exam-countdown-region { flex-basis: 100%; }
@@ -344,7 +366,7 @@ h2 { font-weight: 600; }
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar"><div class="wordmark"><b>PIET</b><span>Department of Applied Sciences</span></div>
+  <div class="topbar" id="course-top"><div class="wordmark"><b>PIET</b><span>Department of Applied Sciences</span></div>
     <button type="button" class="install-btn" id="installApp" aria-haspopup="dialog" aria-controls="installHelp" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>
       Install app
@@ -379,10 +401,10 @@ h2 { font-weight: 600; }
         <div><strong id="obt-seconds">00</strong><span>Seconds</span></div>
       </div>
     </div>
-    <div class="exam-display-links" aria-label="Classroom display (staff only)">
-      <a class="exam-display-link" href="https://drive.google.com/file/d/1fWJmfUa4f-VFHynExQOMtUP-YHalEVPN/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">B04 seating plan (page 2)</a>
+    <div class="exam-display-links" aria-label="Classroom display">
+      <a class="exam-display-link" href="#b04-seating">↓ B04 seating plan</a>
       <a class="exam-display-link" id="obt-hindi-display" href="https://drive.google.com/file/d/1KxonztdkGnu9t9foAxhh3wq6GM4UA9Oy/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" hidden>Hindi question paper — display</a>
-      <p>Staff display: institute sign-in required.</p>
+      <p>Seating plan: no sign-in. Hindi question paper: staff sign-in required.</p>
     </div>
   </section>
 
@@ -434,6 +456,59 @@ h2 { font-weight: 600; }
 })();
 </script>
 
+  <section class="obt-answers-banner" id="obt-answers-release" aria-labelledby="obt-answers-title" hidden>
+    <p class="exam-kicker">Post-test review · 4 December 2026</p>
+    <h2 id="obt-answers-title">BME Open Book Test — Hindi model answers</h2>
+    <p id="obt-answers-status" role="status">The answer set is being published. Please check again shortly.</p>
+    <a class="exam-display-link" id="obt-answers-open" href="./solutions/bme-obt-unit-v-hindi.html" hidden>Read Hindi model answers</a>
+  </section>
+<script>
+(function () {
+  'use strict';
+  // This gates the homepage notice only. Before release, the answer file is not
+  // in the public repository at all; manipulating a device clock cannot reveal it.
+  const releaseAt = Date.parse('2026-12-04T15:30:00+05:30');
+  const card = document.getElementById('obt-answers-release');
+  const link = document.getElementById('obt-answers-open');
+  const status = document.getElementById('obt-answers-status');
+  let timeout = null, pending = false, published = false, attempts = 0;
+  function clearScheduled() {
+    if (timeout !== null) { clearTimeout(timeout); timeout = null; }
+  }
+  function schedule() {
+    clearScheduled();
+    const remaining = releaseAt - Date.now();
+    if (remaining > 0) {
+      card.hidden = true;
+      link.hidden = true;
+      timeout = setTimeout(schedule, Math.min(remaining + 25, 3600000));
+      return;
+    }
+    card.hidden = false;
+    if (published) { link.hidden = false; return; }
+    if (pending) return;
+    pending = true;
+    attempts++;
+    fetch(link.href, { method: 'HEAD', cache: 'no-store' })
+      .then(response => {
+        if (response.ok && (response.headers.get('content-type') || '').includes('text/html')) {
+          published = true;
+          link.hidden = false;
+          status.textContent = 'Available now: worked solutions for all 20 marks.';
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        pending = false;
+        if (!published && attempts < 60) timeout = setTimeout(schedule, 30000);
+      });
+  }
+  schedule();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); });
+  window.addEventListener('pageshow', schedule);
+})();
+</script>
+
   <div class="library-head"><h2>Course library</h2><div class="search">
     <label for="q" class="sr">Search all files</label>
     <input id="q" type="search" placeholder="Find a lecture, topic or file…" autocomplete="off" enterkeyhint="search">
@@ -468,6 +543,29 @@ h2 { font-weight: 600; }
   </section>
 
 </aside></div>
+
+  <section class="b04-seating" id="b04-seating" aria-labelledby="b04-seating-title">
+    <p class="exam-kicker">Open Book Test · Friday, 4 December 2026</p>
+    <h2 id="b04-seating-title">Room B04 — classroom seating</h2>
+    <p><strong>D1 and D2 · 41 students.</strong> Find the last three digits of your college registration number in the chart.</p>
+    <div class="b04-board">FRONT / BOARD</div>
+    <table class="b04-table" aria-label="B04 seating plan — last three digits of each registration number">
+      <thead><tr><th scope="col">Row</th><th scope="col">Left 1</th><th scope="col">Left 2</th><th scope="col">Centre</th><th scope="col">Right 1</th><th scope="col">Right 2</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>009</td><td>026</td><td>041</td><td>029</td><td>008</td></tr>
+        <tr><th scope="row">2</th><td>003</td><td>042</td><td class="unused-seat" aria-label="Unused">—</td><td>017</td><td>025</td></tr>
+        <tr><th scope="row">3</th><td>038</td><td>006</td><td>032</td><td>013</td><td>035</td></tr>
+        <tr><th scope="row">4</th><td>028</td><td>005</td><td class="unused-seat" aria-label="Unused">—</td><td>015</td><td>004</td></tr>
+        <tr><th scope="row">5</th><td>037</td><td>048</td><td>007</td><td>001</td><td>014</td></tr>
+        <tr><th scope="row">6</th><td>020</td><td>018</td><td class="unused-seat" aria-label="Unused">—</td><td>012</td><td>043</td></tr>
+        <tr><th scope="row">7</th><td>031</td><td>045</td><td>011</td><td>046</td><td>019</td></tr>
+        <tr><th scope="row">8</th><td>030</td><td>010</td><td class="unused-seat" aria-label="Unused">—</td><td>036</td><td>021</td></tr>
+        <tr><th scope="row">9</th><td>033</td><td>039</td><td>023</td><td>034</td><td>044</td></tr>
+      </tbody>
+    </table>
+    <p class="b04-legend">Count rows from the board, and positions from left to right while facing it. The bench positions are indicative; follow the invigilator. A dash denotes an unused place.</p>
+    <div class="b04-links"><a href="#course-top">↑ Back to top</a><a href="https://drive.google.com/file/d/1fWJmfUa4f-VFHynExQOMtUP-YHalEVPN/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Staff: original page 2 PDF</a></div>
+  </section>
 
   <footer id="foot"></footer>
 </div>
