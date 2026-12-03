@@ -4,6 +4,322 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Basic Mechanical Engineering, Section D</title>
+<script>
+(function () {
+  'use strict';
+  const requestedLanguage = new URLSearchParams(location.search).get('lang');
+  let savedLanguage = null;
+  try { savedLanguage = localStorage.getItem('bme-d-language'); } catch (e) {}
+  const isHindi = requestedLanguage === 'hi' || (requestedLanguage !== 'en' && savedLanguage === 'hi');
+  if (requestedLanguage === 'hi' || requestedLanguage === 'en') {
+    try { localStorage.setItem('bme-d-language', requestedLanguage); } catch (e) {}
+  }
+  document.documentElement.lang = isHindi ? 'hi' : 'en';
+  const dictionary = {
+  "Basic Mechanical Engineering, Section D": "बुनियादी यांत्रिक अभियांत्रिकी, सेक्शन D",
+  "Department of Applied Sciences": "अनुप्रयुक्त विज्ञान विभाग",
+  "Install app": "ऐप इंस्टॉल करें",
+  "Dark mode": "डार्क मोड",
+  "Light mode": "लाइट मोड",
+  "You are offline. Saved pages may be out of date. Reconnect and refresh for the latest material. Drive files, slides and quizzes need internet.": "आप ऑफ़लाइन हैं। सहेजे हुए पृष्ठ पुराने हो सकते हैं। नवीनतम सामग्री के लिए इंटरनेट से जुड़ें और पृष्ठ रिफ़्रेश करें। Drive की फ़ाइलों, स्लाइडों और क्विज़ के लिए इंटरनेट आवश्यक है।",
+  "An app update is ready.": "ऐप का नया अपडेट उपलब्ध है।",
+  "Refresh when ready": "तैयार होने पर रिफ़्रेश करें",
+  "B.Tech. first year / Section D": "बी.टेक. प्रथम वर्ष / सेक्शन D",
+  "Basic Mechanical": "बुनियादी यांत्रिक",
+  "Engineering": "अभियांत्रिकी",
+  "Exploded mechanical drawing of a spur gear and shaft": "स्पर गियर और शाफ्ट के अलग-अलग भागों का यांत्रिक रेखाचित्र",
+  "Spur gear & shaft assembly": "स्पर गियर और शाफ्ट असेंबली",
+  "Section D · Upcoming assessment": "सेक्शन D · आगामी परीक्षा",
+  "BME Open Book Test": "BME ओपन बुक टेस्ट",
+  "Friday, 4 December 2026 · 2:20 PM": "शुक्रवार, 4 दिसंबर 2026 · दोपहर 2:20",
+  "3:20 PM": "3:20 बजे",
+  "Test starts in": "परीक्षा शुरू होने में शेष समय",
+  "Open Book Test in progress": "ओपन बुक टेस्ट जारी है",
+  "Time remaining until the Open Book Test": "ओपन बुक टेस्ट शुरू होने में शेष समय",
+  "Days": "दिन",
+  "Hours": "घंटे",
+  "Minutes": "मिनट",
+  "Seconds": "सेकंड",
+  "Classroom display": "कक्षा में प्रदर्शित करें",
+  "↓ B04 seating plan": "↓ B04 बैठक व्यवस्था",
+  "Hindi question paper — display": "हिंदी प्रश्नपत्र — प्रदर्शित करें",
+  "Seating plan: no sign-in. Hindi question paper: staff sign-in required.": "बैठक व्यवस्था के लिए लॉगिन आवश्यक नहीं। हिंदी प्रश्नपत्र के लिए शिक्षक का संस्थागत लॉगिन आवश्यक है।",
+  "Post-test review · 4 December 2026": "परीक्षा के बाद पुनरावलोकन · 4 दिसंबर 2026",
+  "BME Open Book Test — Hindi model answers": "BME ओपन बुक टेस्ट — हिंदी आदर्श उत्तर",
+  "The answer set is being published. Please check again shortly.": "उत्तर प्रकाशित किए जा रहे हैं। कृपया थोड़ी देर में फिर देखें।",
+  "Available now: worked solutions for all 20 marks.": "अब उपलब्ध: सभी 20 अंकों के विस्तृत हल।",
+  "Read Hindi model answers": "हिंदी आदर्श उत्तर पढ़ें",
+  "Course library": "पाठ्यक्रम सामग्री",
+  "Search all files": "सभी फ़ाइलें खोजें",
+  "Find a lecture, topic or file…": "व्याख्यान, विषय या फ़ाइल खोजें…",
+  "Sections": "अनुभाग",
+  "Study material": "अध्ययन सामग्री",
+  "Assignments": "असाइनमेंट",
+  "Quizzes": "क्विज़",
+  "Course info": "पाठ्यक्रम की जानकारी",
+  "This page needs JavaScript to list the files. Please turn it on or try another browser.": "फ़ाइलों की सूची दिखाने के लिए JavaScript आवश्यक है। इसे चालू करें या किसी अन्य ब्राउज़र में खोलें।",
+  "Class notices and resources": "कक्षा की सूचनाएँ और संसाधन",
+  "Notices": "सूचनाएँ",
+  "Teaching feedback": "शिक्षण पर प्रतिक्रिया",
+  "Share anonymous feedback on my teaching": "मेरे शिक्षण पर गुमनाम प्रतिक्रिया दें",
+  "in English or Hindi. The form takes about three minutes.": "हिंदी या अंग्रेज़ी में। फ़ॉर्म भरने में लगभग तीन मिनट लगते हैं।",
+  "Unit V reading": "इकाई V के लिए पठन सामग्री",
+  "For thermodynamics and IC engines, see Chapters 1 and 6 of Pravin Kumar’s": "ऊष्मागतिकी और IC इंजन के लिए प्रवीण कुमार की पुस्तक के अध्याय 1 और 6 देखें:",
+  "(2nd edition).": "(दूसरा संस्करण)।",
+  "View the Pearson book listing": "Pearson की पुस्तक सूची देखें",
+  "or check the Central Library for a copy.": "या केंद्रीय पुस्तकालय में इसकी प्रति खोजें।",
+  "For electric and hybrid vehicle basics, see the": "इलेक्ट्रिक और हाइब्रिड वाहनों की मूल बातें जानने के लिए देखें:",
+  "IIT Guwahati course on NPTEL": "NPTEL पर IIT गुवाहाटी का पाठ्यक्रम",
+  "Open Book Test · Friday, 4 December 2026": "ओपन बुक टेस्ट · शुक्रवार, 4 दिसंबर 2026",
+  "Room B04 — classroom seating": "कक्ष B04 — बैठक व्यवस्था",
+  "D1 and D2 · 41 students.": "D1 और D2 · 41 विद्यार्थी।",
+  "Find the last three digits of your college registration number in the chart.": "तालिका में अपने कॉलेज पंजीकरण क्रमांक के अंतिम तीन अंक खोजें।",
+  "FRONT / BOARD": "सामने / बोर्ड",
+  "B04 seating plan — last three digits of each registration number": "B04 बैठक व्यवस्था — प्रत्येक पंजीकरण क्रमांक के अंतिम तीन अंक",
+  "Row": "पंक्ति",
+  "Left 1": "बायाँ 1",
+  "Left 2": "बायाँ 2",
+  "Centre": "मध्य",
+  "Right 1": "दायाँ 1",
+  "Right 2": "दायाँ 2",
+  "Unused": "रिक्त स्थान",
+  "Count rows from the board, and positions from left to right while facing it. The bench positions are indicative; follow the invigilator. A dash denotes an unused place.": "बोर्ड से पंक्तियाँ गिनें और बोर्ड की ओर मुख करके बाएँ से दाएँ स्थान गिनें। बेंच के स्थान सांकेतिक हैं; निरीक्षक के निर्देश मानें। डैश का अर्थ रिक्त स्थान है।",
+  "↑ Back to top": "↑ ऊपर जाएँ",
+  "Staff: original page 2 PDF": "शिक्षक: मूल पृष्ठ 2 (PDF)",
+  "Install BME Section D": "BME सेक्शन D इंस्टॉल करें",
+  "Keep BME on your home screen and open it like an app. It uses the same website and study resources, with no app-store account or payment.": "BME को अपनी होम स्क्रीन पर रखें और ऐप की तरह खोलें। वही वेबसाइट और अध्ययन संसाधन मिलेंगे; ऐप स्टोर खाते या भुगतान की आवश्यकता नहीं है।",
+  "Android · Chrome": "Android · Chrome",
+  "Open the browser menu and choose": "ब्राउज़र का मेनू खोलें और चुनें:",
+  "or": "या",
+  "Add to Home screen": "होम स्क्रीन पर जोड़ें",
+  ". Confirm the installation.": "। इंस्टॉलेशन की पुष्टि करें।",
+  "iPhone or iPad · Safari": "iPhone या iPad · Safari",
+  "Tap": "टैप करें:",
+  "Share → Add to Home Screen": "Share → Add to Home Screen",
+  ", keep": ", विकल्प",
+  "Open as Web App": "Open as Web App",
+  "enabled when offered, then tap": "दिखने पर चालू रखें, फिर टैप करें:",
+  "Add": "Add",
+  "Computer · Chrome or Edge": "कंप्यूटर · Chrome या Edge",
+  "Use the install icon in the address bar, or the browser menu’s install option.": "एड्रेस बार में इंस्टॉल आइकन या ब्राउज़र मेनू के इंस्टॉल विकल्प का उपयोग करें।",
+  "After an online visit, the home page can reopen offline. Supplement pages are saved when you visit them. Drive files, lecture slides and quizzes still need internet. Reconnect and refresh to get the latest material.": "ऑनलाइन खोलने के बाद होम पेज ऑफ़लाइन भी खुल सकता है। पूरक पृष्ठ खोलने पर सहेजे जाते हैं। Drive की फ़ाइलों, व्याख्यान स्लाइडों और क्विज़ के लिए इंटरनेट आवश्यक है। नवीनतम सामग्री के लिए इंटरनेट से जुड़ें और रिफ़्रेश करें।",
+  "Install now": "अभी इंस्टॉल करें",
+  "Close": "बंद करें",
+  "Fundamentals, Robotics and Materials": "मूल सिद्धांत, रोबोटिक्स और पदार्थ",
+  "Manufacturing Processes": "विनिर्माण प्रक्रियाएँ",
+  "Pumps, Refrigeration and Air Conditioning": "पंप, प्रशीतन और वातानुकूलन",
+  "Transmission of Power": "शक्ति का संचरण",
+  "Thermodynamics and IC Engines": "ऊष्मागतिकी और IC इंजन",
+  "Five branches of mechanical engineering (thermal, fluids, strength of materials, machine design, mechatronics). Control systems, motors, actuators, sensors and end effectors. Engineering materials and their properties.": "यांत्रिक अभियांत्रिकी की पाँच शाखाएँ (तापीय, तरल, पदार्थों की सामर्थ्य, मशीन डिज़ाइन और मेकाट्रॉनिक्स)। नियंत्रण प्रणालियाँ, मोटर, एक्चुएटर, सेंसर और एंड इफ़ेक्टर। अभियांत्रिकी पदार्थ और उनके गुण।",
+  "Casting, moulding sand and furnaces. Forging, rolling, extrusion and drawing. Arc welding, gas welding, brazing and soldering. Newer machining methods, CNC and additive manufacturing.": "ढलाई, मोल्डिंग रेत और भट्टियाँ। फोर्जिंग, रोलिंग, एक्सट्रूज़न और ड्रॉइंग। आर्क वेल्डिंग, गैस वेल्डिंग, ब्रेज़िंग और सोल्डरिंग। नई मशीनिंग विधियाँ, CNC और एडिटिव मैन्युफैक्चरिंग।",
+  "Reciprocating and centrifugal pumps. Refrigerants, COP and refrigeration systems. Window and split air conditioners.": "प्रत्यागामी (reciprocating) और अपकेंद्री (centrifugal) पंप। रेफ्रिजरेंट, COP और प्रशीतन प्रणालियाँ। विंडो और स्प्लिट एयर कंडीशनर।",
+  "Belt drives, velocity ratio, slip, creep, belt length and tension ratio. Types of gears and gear trains.": "बेल्ट ड्राइव, वेग अनुपात, स्लिप, क्रीप, बेल्ट की लंबाई और तनाव अनुपात। गियर और गियर ट्रेन के प्रकार।",
+  "Thermodynamic systems and properties, entropy, gas laws and the laws of thermodynamics. IC engine components and working, SI and CI engines. Electric and hybrid vehicles.": "ऊष्मागतिक तंत्र और गुण, एंट्रॉपी, गैस नियम और ऊष्मागतिकी के नियम। IC इंजन के भाग और कार्यप्रणाली, SI और CI इंजन। इलेक्ट्रिक और हाइब्रिड वाहन।",
+  "Read Unit I student notes together with the new motors, control and materials supplement, Lectures 2–4, Assignment 1 and the revision quiz explanations. The original handout is a concise summary.": "इकाई I के विद्यार्थी नोट्स के साथ मोटर, नियंत्रण और पदार्थ संबंधी नया पूरक नोट, व्याख्यान 2–4, असाइनमेंट 1 और पुनरावृत्ति क्विज़ की व्याख्याएँ पढ़ें। मूल हैंडआउट संक्षिप्त सार है।",
+  "Read Unit II student notes together with the new manufacturing supplement, current Lecture 9, Assignment 2 and the quiz explanations. Use Lecture 6 notes for sand and furnaces; the simplified version is an alternative. Read Unit II notes and questions with the CNC clarification in the new supplement.": "इकाई II के विद्यार्थी नोट्स के साथ नया विनिर्माण पूरक नोट, वर्तमान व्याख्यान 9, असाइनमेंट 2 और क्विज़ की व्याख्याएँ पढ़ें। रेत और भट्टियों के लिए व्याख्यान 6 के नोट्स पढ़ें; सरल संस्करण भी उपलब्ध है। नए पूरक नोट की CNC संबंधी स्पष्टीकरण के साथ इकाई II के नोट्स और प्रश्न पढ़ें।",
+  "Start with the Unit III study guide, then read Unit III Lectures 1–4 in order and use Unit III Lecture 5 for revision and doubts. The earlier reference slides are optional extra explanations.": "पहले इकाई III की अध्ययन मार्गदर्शिका पढ़ें, फिर व्याख्यान 1–4 क्रम से पढ़ें और पुनरावृत्ति तथा संदेहों के लिए व्याख्यान 5 का उपयोग करें। पुराने संदर्भ स्लाइड अतिरिक्त वैकल्पिक व्याख्याएँ हैं।",
+  "Course information and syllabus, 2026-27": "पाठ्यक्रम की जानकारी और पाठ्यक्रम विवरण, 2026-27",
+  "Official syllabus document (Word file)": "आधिकारिक पाठ्यक्रम (Word फ़ाइल)",
+  "Zero lecture": "प्रारंभिक व्याख्यान (Zero lecture)",
+  "Five fields of mechanical engineering": "यांत्रिक अभियांत्रिकी के पाँच क्षेत्र",
+  "Robotics and automation": "रोबोटिक्स और स्वचालन",
+  "Engineering materials": "अभियांत्रिकी पदार्थ",
+  "Unit I supplement: motors, control, robotics and materials — read with original notes": "इकाई I पूरक नोट: मोटर, नियंत्रण, रोबोटिक्स और पदार्थ — मूल नोट्स के साथ पढ़ें",
+  "Unit I student notes": "इकाई I के विद्यार्थी नोट्स",
+  "Casting: introduction": "ढलाई (Casting): परिचय",
+  "Moulding sand and furnaces": "मोल्डिंग रेत और भट्टियाँ",
+  "Metal forming": "धातु का आकार निर्माण (Metal forming)",
+  "Welding, brazing and soldering": "वेल्डिंग, ब्रेज़िंग और सोल्डरिंग",
+  "Machining, CNC and 3D printing": "मशीनिंग, CNC और 3D प्रिंटिंग",
+  "Unit II final revision": "इकाई II की अंतिम पुनरावृत्ति",
+  "Unit II supplement: manufacturing details and assignment support — read with original notes": "इकाई II पूरक नोट: विनिर्माण विवरण और असाइनमेंट सहायता — मूल नोट्स के साथ पढ़ें",
+  "Unit II student notes": "इकाई II के विद्यार्थी नोट्स",
+  "Unit II notes and questions": "इकाई II के नोट्स और प्रश्न",
+  "Lecture 6 notes: moulding sand and furnaces": "व्याख्यान 6 के नोट्स: मोल्डिंग रेत और भट्टियाँ",
+  "Lecture 6 notes, simplified": "व्याख्यान 6 के सरल नोट्स",
+  "Reciprocating pumps: working, applications and efficiency": "प्रत्यागामी पंप (Reciprocating pump): कार्यप्रणाली, अनुप्रयोग और दक्षता",
+  "Centrifugal pumps: working, applications and efficiency": "अपकेंद्री पंप (Centrifugal pump): कार्यप्रणाली, अनुप्रयोग और दक्षता",
+  "Refrigeration, refrigerants and COP": "प्रशीतन (Refrigeration), रेफ्रिजरेंट और COP",
+  "Air conditioning: window and split AC": "वातानुकूलन: विंडो और स्प्लिट AC",
+  "Unit III revision and doubts": "इकाई III की पुनरावृत्ति और संदेह",
+  "Pumps: introduction": "पंप: परिचय",
+  "Pump efficiency and selection": "पंप की दक्षता और चयन",
+  "Refrigeration: introduction": "प्रशीतन: परिचय",
+  "Refrigeration systems and refrigerants": "प्रशीतन प्रणालियाँ और रेफ्रिजरेंट",
+  "Unit III study guide: pumps, refrigeration and air conditioning — read first": "इकाई III की अध्ययन मार्गदर्शिका: पंप, प्रशीतन और वातानुकूलन — पहले पढ़ें",
+  "Pump notes": "पंप के नोट्स",
+  "Refrigeration notes": "प्रशीतन के नोट्स",
+  "Transmission of power: belt drives": "शक्ति का संचरण: बेल्ट ड्राइव",
+  "Flat belt tension": "फ्लैट बेल्ट का तनाव",
+  "Gears and gear trains": "गियर और गियर ट्रेन",
+  "Lecture 17 notes: transmission of power": "व्याख्यान 17 के नोट्स: शक्ति का संचरण",
+  "Lecture 18 notes: flat belt tension": "व्याख्यान 18 के नोट्स: फ्लैट बेल्ट का तनाव",
+  "Lecture 19 notes: gears and gear trains": "व्याख्यान 19 के नोट्स: गियर और गियर ट्रेन",
+  "Thermodynamic systems and properties": "ऊष्मागतिक तंत्र और गुण",
+  "Gas laws and entropy": "गैस के नियम और एंट्रॉपी",
+  "Laws of thermodynamics": "ऊष्मागतिकी के नियम",
+  "IC engines: introduction and components": "IC इंजन: परिचय और प्रमुख भाग",
+  "SI and CI engine working": "SI और CI इंजन की कार्यप्रणाली",
+  "Electric and hybrid vehicles": "इलेक्ट्रिक और हाइब्रिड वाहन",
+  "Unit V student notes": "इकाई V के विद्यार्थी नोट्स",
+  "Interactive Learning — IC Engines and Hybrid Vehicles": "इंटरैक्टिव अध्ययन — IC इंजन और हाइब्रिड वाहन",
+  "Units I & II: Mid-term Revision — 15 questions": "इकाई I और II: मध्यावधि परीक्षा की पुनरावृत्ति — 15 प्रश्न",
+  "Unit II quiz: Manufacturing Processes": "इकाई II क्विज़: विनिर्माण प्रक्रियाएँ",
+  "Unit III quiz: Pumps, Refrigeration and Air Conditioning": "इकाई III क्विज़: पंप, प्रशीतन और वातानुकूलन",
+  "Unit IV quiz: Transmission of Power": "इकाई IV क्विज़: शक्ति का संचरण",
+  "Submit your assignment only in Room B08 (Workshop). Collect your copy from the same room at least 48 hours after submission.": "अपना असाइनमेंट केवल कक्ष B08 (वर्कशॉप) में जमा करें। जमा करने के कम से कम 48 घंटे बाद उसी कक्ष से अपनी प्रति लें।",
+  "Section D: Please submit BME Assignment 5 by Friday, 4 December 2026. Your BME Open Book Test is on the same day. Submit your assignment only in Room B08 (Workshop). Collect your copy from the same room at least 48 hours after submission.": "सेक्शन D: अपना BME असाइनमेंट 5 शुक्रवार, 4 दिसंबर 2026 तक जमा करें। उसी दिन BME ओपन बुक टेस्ट है। अपना असाइनमेंट केवल कक्ष B08 (वर्कशॉप) में जमा करें। जमा करने के कम से कम 48 घंटे बाद उसी कक्ष से अपनी प्रति लें।",
+  "Reading list": "पठन सूची",
+  "Assignment 5 for Unit V (Thermodynamics and IC Engines) is available in the combined assignment document.": "इकाई V (ऊष्मागतिकी और IC इंजन) का असाइनमेंट 5 संयुक्त असाइनमेंट दस्तावेज़ में उपलब्ध है।",
+  "Assignment 4 for Unit IV covers belt drives and gear trains.": "इकाई IV के असाइनमेंट 4 में बेल्ट ड्राइव और गियर ट्रेन शामिल हैं।",
+  "Open Assignment 4": "असाइनमेंट 4 खोलें",
+  "Assignment 3 for Unit III is now available. Use the Unit III study guide and Lectures 1–5 alongside it.": "इकाई III का असाइनमेंट 3 अब उपलब्ध है। साथ में अध्ययन मार्गदर्शिका और व्याख्यान 1–5 पढ़ें।",
+  "Open Assignment 3": "असाइनमेंट 3 खोलें",
+  "New Unit III study guide: read it with Unit III Lectures 1–5. Earlier Unit III slides remain available as extra reference material.": "इकाई III की नई अध्ययन मार्गदर्शिका व्याख्यान 1–5 के साथ पढ़ें। पहले की स्लाइडें अतिरिक्त संदर्भ सामग्री के रूप में उपलब्ध हैं।",
+  "Open Unit III study guide": "इकाई III की अध्ययन मार्गदर्शिका खोलें",
+  "New Units I–II supplementary notes: expanded DC/stepper/servo explanations, control and robotics, and manufacturing clarifications. Read them with the existing notes and slides; study-together guidance is shown under each unit.": "इकाई I–II के नए पूरक नोट्स: DC/स्टेपर/सर्वो मोटर, नियंत्रण और रोबोटिक्स और विनिर्माण के विस्तृत स्पष्टीकरण। इन्हें मौजूदा नोट्स और स्लाइडों के साथ पढ़ें; प्रत्येक इकाई में साथ पढ़ने की सलाह दी गई है।",
+  "Read Unit I supplement": "इकाई I का पूरक नोट पढ़ें",
+  "Units I and II revision: attempt the 15-question quiz after the Unit II class on Monday, 5 October. Note difficult questions for our review on Friday, 9 October.": "इकाई I और II की पुनरावृत्ति: सोमवार, 5 अक्टूबर को इकाई II की कक्षा के बाद 15 प्रश्नों का क्विज़ हल करें। शुक्रवार, 9 अक्टूबर को चर्चा के लिए कठिन प्रश्न नोट करें।",
+  "Open revision quiz": "पुनरावृत्ति क्विज़ खोलें",
+  "Unit II follow-up: revisit the Manufacturing Processes slides and notes, especially any questions you found difficult in the in-class quiz.": "इकाई II: विनिर्माण प्रक्रियाओं की स्लाइडें और नोट्स फिर पढ़ें, विशेषकर कक्षा के क्विज़ में कठिन लगे प्रश्न।",
+  "Mid-term examination (MTE) 1": "मध्यावधि परीक्षा (MTE) 1",
+  "MTE 2": "MTE 2",
+  "MTE 3": "MTE 3",
+  "End term exam (ETE)": "सत्रांत परीक्षा (ETE)",
+  "NPTEL online course (noc25_me09)": "NPTEL ऑनलाइन पाठ्यक्रम (noc25_me09)",
+  "Video recommended in the syllabus (YouTube)": "पाठ्यक्रम में अनुशंसित वीडियो (YouTube)",
+  "Lecture slides": "व्याख्यान स्लाइडें",
+  "lecture slides": "व्याख्यान स्लाइडें",
+  "Student notes": "विद्यार्थी नोट्स",
+  "student notes": "विद्यार्थी नोट्स",
+  "Assignment": "असाइनमेंट",
+  "assignment": "असाइनमेंट",
+  "Quiz": "क्विज़",
+  "quiz": "क्विज़",
+  "Syllabus": "पाठ्यक्रम विवरण",
+  "syllabus": "पाठ्यक्रम विवरण",
+  "Interactive learning": "इंटरैक्टिव अध्ययन",
+  "interactive learning": "इंटरैक्टिव अध्ययन",
+  "Open quiz": "क्विज़ खोलें",
+  "Open interactive site": "इंटरैक्टिव वेबसाइट खोलें",
+  "Open notes": "नोट्स खोलें",
+  "Open combined assignments": "संयुक्त असाइनमेंट खोलें",
+  "Open slides": "स्लाइडें खोलें",
+  "Download": "डाउनलोड",
+  "New": "नया",
+  "Show": "दिखाएँ",
+  "All": "सभी",
+  "Slides": "स्लाइडें",
+  "Notes": "नोट्स",
+  "Collapse all units": "सभी इकाइयाँ बंद करें",
+  "Expand all units": "सभी इकाइयाँ खोलें",
+  "Nothing uploaded yet": "अभी कोई सामग्री अपलोड नहीं है",
+  "Study together:": "साथ में पढ़ें:",
+  "Nothing has been uploaded for this unit yet.": "इस इकाई की सामग्री अभी अपलोड नहीं हुई है।",
+  "Current lecture slides": "वर्तमान व्याख्यान स्लाइडें",
+  "Earlier reference slides": "पुरानी संदर्भ स्लाइडें",
+  "Study guide": "अध्ययन मार्गदर्शिका",
+  "Earlier reference notes": "पुराने संदर्भ नोट्स",
+  "Unit": "इकाई",
+  "Submission date not announced yet": "जमा करने की तिथि अभी घोषित नहीं हुई है",
+  "Due today": "आज जमा करना है",
+  "Due tomorrow": "कल जमा करना है",
+  "One assignment sheet for each unit. Tick \"Completed (my tracker)\" for your own records. This does not submit your assignment or confirm faculty checking. Ticks are saved on this device only; your faculty cannot see them. Follow the submission instructions given in class. If you missed a deadline, ask your faculty about late submission.": "प्रत्येक इकाई का एक असाइनमेंट है। अपने रिकॉर्ड के लिए \"पूरा किया (मेरा ट्रैकर)\" चुनें। इससे असाइनमेंट जमा नहीं होता और शिक्षक द्वारा जाँच की पुष्टि भी नहीं होती। निशान केवल इस डिवाइस पर सहेजे जाते हैं; शिक्षक इन्हें नहीं देख सकते। कक्षा में दिए गए जमा करने के निर्देशों का पालन करें। समय सीमा चूकने पर शिक्षक से देर से जमा करने के बारे में पूछें।",
+  "No assignments posted yet. Check back soon.": "अभी कोई असाइनमेंट उपलब्ध नहीं है। जल्द फिर देखें।",
+  "Open PDF": "PDF खोलें",
+  "Hindi solutions (PDF)": "हिंदी हल (PDF)",
+  "Completed (my tracker)": "पूरा किया (मेरा ट्रैकर)",
+  "No quizzes yet. They will appear here when your faculty adds them.": "अभी कोई क्विज़ उपलब्ध नहीं है। शिक्षक द्वारा जोड़ने पर यहाँ दिखाई देंगे।",
+  "Each quiz opens in Google Forms in a new tab. Read the form instructions before starting. Follow the instructions given in class about whether the quiz counts towards assessment, the time allowed, and repeat attempts.": "प्रत्येक क्विज़ Google Forms में नए टैब में खुलता है। शुरू करने से पहले फ़ॉर्म के निर्देश पढ़ें। मूल्यांकन में क्विज़ के अंक, समय सीमा और दोबारा प्रयास से संबंधित कक्षा के निर्देश मानें।",
+  "How marks are divided": "अंकों का विभाजन",
+  "Total": "कुल",
+  "MTE 1 to MTE 3 together make the 40 marks of internal assessment. The course has 2 lectures a week and 2 credits.": "MTE 1 से MTE 3 मिलकर आंतरिक मूल्यांकन के 40 अंक बनाते हैं। इस पाठ्यक्रम में प्रति सप्ताह 2 व्याख्यान और 2 क्रेडिट हैं।",
+  "Textbooks": "पाठ्यपुस्तकें",
+  "Reference books": "संदर्भ पुस्तकें",
+  "Useful links": "उपयोगी लिंक",
+  "Class update": "कक्षा की नवीनतम सूचना",
+  "Open": "खोलें",
+  "Materials open on this site or in Google Drive; quizzes open in Google Forms. If you have trouble opening a file, tell me in class or email me at": "सामग्री इस वेबसाइट या Google Drive में खुलती है; क्विज़ Google Forms में खुलते हैं। फ़ाइल खोलने में समस्या हो तो कक्षा में बताएँ या मुझे ईमेल करें:",
+  ". Mention which file it was and what error appeared; a screenshot would help.": "। फ़ाइल का नाम और त्रुटि बताएँ; स्क्रीनशॉट भेजना उपयोगी होगा।"
+};
+  const own = (k) => Object.prototype.hasOwnProperty.call(dictionary, k);
+  // Translate display strings only; the original catalog, IDs, and URLs stay the same.
+  function hindi(raw) {
+    const text = String(raw);
+    const key = text.trim().replace(/\s+/g, ' ');
+    if (!key) return text;
+    let found, m;
+    if (own(key)) found = dictionary[key];
+    else if ((m = key.match(/^Unit ([IVX]+) Lecture (\d+): (.+)$/))) found = 'इकाई ' + m[1] + ' व्याख्यान ' + m[2] + ': ' + hindi(m[3]);
+    else if ((m = key.match(/^Lecture (\d+): (.+)$/))) found = 'व्याख्यान ' + m[1] + ': ' + hindi(m[2]);
+    else if ((m = key.match(/^Assignment (\d+): (.+)$/))) found = 'असाइनमेंट ' + m[1] + ': ' + hindi(m[2]);
+    else if ((m = key.match(/^Assignment (\d+)$/))) found = 'असाइनमेंट ' + m[1];
+    else if ((m = key.match(/^Unit ([IVX]+), (\d+) questions\.$/))) found = 'इकाई ' + m[1] + ', ' + m[2] + ' प्रश्न।';
+    else if ((m = key.match(/^Unit ([IVX]+), (.+)$/))) found = 'इकाई ' + m[1] + ', ' + hindi(m[2]);
+    else if ((m = key.match(/^Unit ([IVX]+)$/))) found = 'इकाई ' + m[1];
+    else if ((m = key.match(/^(.+) \((\d+) lecture hours\)$/))) found = hindi(m[1]) + ' (' + m[2] + ' व्याख्यान घंटे)';
+    else if ((m = key.match(/^Added (.+)$/))) found = 'जोड़ा गया: ' + m[1];
+    else if ((m = key.match(/^Deadline passed: (.+)$/))) found = 'अंतिम तिथि बीत गई: ' + m[1];
+    else if ((m = key.match(/^Due (.+), in (\d+) days$/))) found = 'जमा करने की तिथि: ' + m[1] + ' (' + m[2] + ' दिन शेष)';
+    else if ((m = key.match(/^(\d+) unchecked$/))) found = m[1] + ' चिह्नित नहीं';
+    else if ((m = key.match(/^Download assignment (\d+) PDF$/))) found = 'असाइनमेंट ' + m[1] + ' का PDF डाउनलोड करें';
+    else if ((m = key.match(/^Open (.+)$/))) found = hindi(m[1]) + ' खोलें';
+    else if ((m = key.match(/^Download (.+)$/))) found = hindi(m[1]) + ' डाउनलोड करें';
+    else if ((m = key.match(/^Nothing matches "([\s\S]*)"\. Try a topic word such as pump, belt or casting, or a lecture number\.$/))) found = '"' + m[1] + '" से मेल खाती कोई फ़ाइल नहीं मिली। पंप, बेल्ट या ढलाई जैसे विषय या व्याख्यान संख्या खोजें।';
+    else if ((m = key.match(/^(\d+) files? match(?:es)? "([\s\S]*)"$/))) found = '"' + m[2] + '" से मेल खाती ' + m[1] + ' फ़ाइलें';
+    else if ((m = key.match(/^Latest file upload: (.+?)\. (.+)$/))) found = 'नवीनतम फ़ाइल अपलोड: ' + m[1] + '। ' + hindi(m[2]);
+    else if (/^\d+ (?:slides|current lessons|slide decks?|notes files?)/.test(key)) {
+      found = key.replace(/(\d+) current lessons/g, '$1 वर्तमान व्याख्यान')
+        .replace(/(\d+) extra slides/g, '$1 अतिरिक्त स्लाइडें')
+        .replace(/(\d+) extra notes/g, '$1 अतिरिक्त नोट्स')
+        .replace(/(\d+) guide/g, '$1 मार्गदर्शिका')
+        .replace(/(\d+) interactive resources?/g, '$1 इंटरैक्टिव संसाधन')
+        .replace(/(\d+) slide decks?/g, '$1 स्लाइड सेट')
+        .replace(/(\d+) notes files?/g, '$1 नोट्स फ़ाइलें')
+        .replace(/(\d+) slides/g, '$1 स्लाइडें')
+        .replace(/(\d+) notes/g, '$1 नोट्स')
+        .replace(/ and /g, ' और ');
+    }
+    if (found === undefined) return text;
+    return text.slice(0, text.length - text.trimStart().length) + found + text.slice(text.trimEnd().length);
+  }
+  window.bmeHindi = hindi;
+  window.bmeText = value => isHindi ? hindi(value) : value;
+
+  window.bmeLocalize = function(root) {
+    if (!isHindi || !root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!node.parentElement || node.parentElement.closest('script, style, noscript, textarea')) continue;
+      const translated = hindi(node.nodeValue);
+      if (translated !== node.nodeValue) node.nodeValue = translated;
+    }
+    root.querySelectorAll('[aria-label], [placeholder], [alt], [title]').forEach(el => {
+      for (const attr of ['aria-label','placeholder','alt','title']) {
+        if (!el.hasAttribute(attr)) continue;
+        const before = el.getAttribute(attr), after = hindi(before);
+        if (after !== before) el.setAttribute(attr, after);
+      }
+    });
+  };
+
+  // Language links preserve the current section or seating position on navigation.
+  window.bmeLanguageLink = function() {
+    const link = document.getElementById('languageSwitch');
+    if (!link) return;
+    const target = new URL(location.href);
+    target.searchParams.set('lang', isHindi ? 'en' : 'hi');
+    link.href = target.href;
+    link.lang = isHindi ? 'en' : 'hi';
+    link.textContent = isHindi ? 'English' : 'हिंदी';
+    link.setAttribute('aria-label', isHindi ? 'Switch to English' : 'हिंदी संस्करण खोलें');
+    const note = document.getElementById('languageNote');
+    if (note) note.hidden = !isHindi;
+  };
+})();
+
+</script>
 <meta name="description" content="Lecture slides, student notes, assignments and quizzes for Basic Mechanical Engineering, B.Tech. first year, Section D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -352,6 +668,21 @@ h2 { font-weight: 600; }
   .exam-banner { padding: .85rem .9rem; gap: .75rem; }
   .exam-countdown-region { flex-basis: 100%; }
 }
+
+/* Optional Hindi UI: one shared catalog, same links, same saved tracker. */
+.topbar { flex-wrap: wrap; align-items: center; gap: .4rem .75rem; }
+.language-switch { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .35rem .7rem; border: 1px solid var(--card-line); border-radius: 6px; font-weight: 600; font-size: .92rem; color: var(--accent); text-decoration: none; }
+.language-switch:hover { background: var(--hover-surface); }
+.language-note { margin: .3rem 0 .85rem; color: var(--muted); font-size: .9rem; }
+html[lang="hi"] { --font-body: "Noto Sans Devanagari", "Nirmala UI", "Mangal", system-ui, sans-serif; }
+html[lang="hi"] .tb-main h1, html[lang="hi"] .library-head h2 { font-family: var(--font-body); letter-spacing: 0; line-height: 1.18; }
+html[lang="hi"] .tb-main h1 { font-size: clamp(2.2rem, 4.9vw, 4.1rem); font-weight: 600; }
+html[lang="hi"] .library-head h2 { font-size: clamp(1.6rem, 2.8vw, 2.4rem); font-weight: 600; }
+html[lang="hi"] .tab { white-space: normal; line-height: 1.4; }
+html[lang="hi"] .row-title, html[lang="hi"] .unit-title { overflow-wrap: anywhere; }
+html[lang="hi"] .b04-table th, html[lang="hi"] .b04-table td { overflow-wrap: anywhere; }
+@media(max-width:560px) { html[lang="hi"] .tb-main h1 { font-size: clamp(1.85rem, 7.4vw, 2.6rem); } }
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/bme-192.png">
@@ -371,6 +702,7 @@ h2 { font-weight: 600; }
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>
       Install app
     </button>
+    <a id="languageSwitch" class="language-switch" href="?lang=hi" lang="hi" aria-label="हिंदी संस्करण खोलें">हिंदी</a>
     <button type="button" class="theme-btn" id="themeBtn">Dark mode</button>
   </div>
 
@@ -422,7 +754,7 @@ h2 { font-weight: 600; }
   let interval = null;
   let priorStatus = '';
   function updateStatus(next) {
-    if (next !== priorStatus) { status.textContent = next; priorStatus = next; }
+    if (next !== priorStatus) { status.textContent = window.bmeText(next); priorStatus = next; }
   }
   function tick() {
     const now = Date.now();
@@ -494,7 +826,7 @@ h2 { font-weight: 600; }
         if (response.ok && (response.headers.get('content-type') || '').includes('text/html')) {
           published = true;
           link.hidden = false;
-          status.textContent = 'Available now: worked solutions for all 20 marks.';
+          status.textContent = window.bmeText('Available now: worked solutions for all 20 marks.');
         }
       })
       .catch(() => {})
@@ -515,6 +847,7 @@ h2 { font-weight: 600; }
   </div>
   </div>
 
+  <p class="language-note" id="languageNote" lang="hi" hidden>वेबसाइट का इंटरफ़ेस हिंदी में है। मूल फ़ाइलें, स्लाइडें और क्विज़ अपनी मूल भाषा में खुलेंगे।</p>
   <div class="tabs" role="tablist" aria-label="Sections">
     <button type="button" role="tab" class="tab" id="tab-study" data-tab="study" aria-controls="panel-study">Study material</button>
     <button type="button" role="tab" class="tab" id="tab-assign" data-tab="assign" aria-controls="panel-assign">Assignments <span class="count" hidden></span></button>
@@ -752,7 +1085,7 @@ const daysFromToday = s => Math.round((parseDay(s) - today) / 864e5);
 const fmtDay = s => {
   const d = parseDay(s), o = { day: 'numeric', month: 'short' };
   if (d.getFullYear() !== today.getFullYear()) o.year = 'numeric';
-  return d.toLocaleDateString('en-GB', o);
+  return d.toLocaleDateString(document.documentElement.lang === 'hi' ? 'hi-IN' : 'en-GB', o);
 };
 const isNew = it => { if (!it.added) return false; const ago = -daysFromToday(it.added); return ago >= 0 && ago <= NEW_DAYS; };
 const isVisible = it => it.hidden !== true;
@@ -890,7 +1223,7 @@ function renderStudy() {
 /* ---------- Assignments tab ---------- */
 function dueInfo(a, done) {
   if (!a.due) return { cls: 'none', text: 'Submission date not announced yet' };
-  const n = daysFromToday(a.due), when = parseDay(a.due).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+  const n = daysFromToday(a.due), when = parseDay(a.due).toLocaleDateString(document.documentElement.lang === 'hi' ? 'hi-IN' : 'en-GB', {day:'numeric', month:'short', year:'numeric'});
   if (n < 0) return { cls: 'late', text: 'Deadline passed: ' + when };
   if (n === 0) return { cls: 'soon', text: 'Due today' };
   if (n === 1) return { cls: 'soon', text: 'Due tomorrow' };
@@ -953,11 +1286,12 @@ function searchPool() {
 }
 function matches(it, tokens) {
   const u = it.unit ? unitOf(it.unit) : null;
-  const hay = (displayTitle(it) + ' ' + TYPE_LABEL[it.type] + ' ' + fmtOf(it) + ' ' + (u ? 'unit ' + u.n + ' unit ' + u.roman + ' ' + u.title : '')).toLowerCase();
+  const title = displayTitle(it), type = TYPE_LABEL[it.type];
+  const hay = (title + ' ' + window.bmeHindi(title) + ' ' + type + ' ' + window.bmeHindi(type) + ' ' + fmtOf(it) + ' ' + (u ? 'unit ' + u.n + ' unit ' + u.roman + ' ' + u.title + ' इकाई ' + u.n + ' इकाई ' + u.roman + ' ' + window.bmeHindi(u.title) : '')).toLowerCase().normalize('NFC');
   return tokens.every(t => /^\d+$/.test(t) ? new RegExp('(^|\\D)' + t + '(\\D|$)').test(hay) : hay.indexOf(t) !== -1);
 }
 function renderSearch() {
-  const q = state.q.trim(), tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const q = state.q.trim(), tokens = q.toLowerCase().normalize('NFC').split(/\s+/).filter(Boolean);
   const res = searchPool().filter(it => matches(it, tokens)).sort((a, b) =>
     (a.unit || 0) - (b.unit || 0) || TYPE_ORDER[a.type] - TYPE_ORDER[b.type] || (a.no == null ? 999 : a.no) - (b.no == null ? 999 : b.no));
   if (!res.length) {
@@ -983,7 +1317,7 @@ function renderNotices() {
 function renderFoot() {
   const all = FILES.filter(isVisible).concat(publishedAssignments()).map(x => x.added).filter(Boolean).sort();
   const last = all.length ? all[all.length - 1] : null;
-  $('#foot').innerHTML = (last ? 'Latest file upload: ' + parseDay(last).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}) + '. ' : '') +
+  $('#foot').innerHTML = (last ? 'Latest file upload: ' + parseDay(last).toLocaleDateString(document.documentElement.lang === 'hi' ? 'hi-IN' : 'en-GB', {day:'numeric', month:'short', year:'numeric'}) + '. ' : '') +
     'Materials open on this site or in Google Drive; quizzes open in Google Forms. If you have trouble opening a file, tell me in class or email me at <a href="mailto:himanshu.giria@poornima.org">himanshu.giria@poornima.org</a>. Mention which file it was and what error appeared; a screenshot would help.';
 }
 
@@ -1011,6 +1345,8 @@ function render() {
   sp.hidden = !searching;
   if (searching) sp.innerHTML = renderSearch();
   updateCounts();
+  window.bmeLocalize(document.querySelector('.wrap'));
+  window.bmeLanguageLink();
 }
 
 /* ---------- interactions ---------- */
@@ -1076,7 +1412,7 @@ $('.tabs').addEventListener('keydown', function (e) {
 /* theme */
 const themeBtn = $('#themeBtn');
 const isDark = () => (document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
-function syncThemeBtn() { themeBtn.textContent = isDark() ? 'Light mode' : 'Dark mode'; }
+function syncThemeBtn() { themeBtn.textContent = window.bmeText(isDark() ? 'Light mode' : 'Dark mode'); }
 themeBtn.addEventListener('click', function () {
   const next = isDark() ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', next);
@@ -1111,8 +1447,16 @@ themeBtn.addEventListener('click', function () {
   <div class="install-actions"><button type="button" class="install-btn" id="installNow" hidden>Install now</button><button type="button" class="install-close" id="installClose">Close</button></div>
 </dialog>
 
+<script>
+window.bmeLocalize(document.body);
+document.title = window.bmeText(document.title);
+window.bmeLanguageLink();
+document.getElementById('languageSwitch').addEventListener('click', window.bmeLanguageLink);
+window.addEventListener('hashchange', window.bmeLanguageLink);
+</script>
 </body>
 </html>
+
 
 
 
