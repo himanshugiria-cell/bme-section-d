@@ -50,10 +50,12 @@
   "Wednesday, 6 January 2027": "बुधवार, 6 जनवरी 2027",
   "Check the official examination timetable for reporting time and room.": "रिपोर्टिंग समय और कक्ष के लिए आधिकारिक परीक्षा समय-सारणी देखें।",
   "Post-test review · 4 December 2026": "परीक्षा के बाद पुनरावलोकन · 4 दिसंबर 2026",
-  "BME Open Book Test — Hindi model answers": "BME ओपन बुक टेस्ट — हिंदी आदर्श उत्तर",
+  "BME Open Book Test — model answers": "BME ओपन बुक टेस्ट — आदर्श उत्तर",
   "The answer set is being published. Please check again shortly.": "उत्तर प्रकाशित किए जा रहे हैं। कृपया थोड़ी देर में फिर देखें।",
   "Available now: worked solutions for all 20 marks.": "अब उपलब्ध: सभी 20 अंकों के विस्तृत हल।",
   "Read Hindi model answers": "हिंदी आदर्श उत्तर पढ़ें",
+  "Read English model answers": "अंग्रेज़ी आदर्श उत्तर पढ़ें",
+  "Model answers": "आदर्श उत्तर",
   "Course library": "पाठ्यक्रम सामग्री",
   "Search all files": "सभी फ़ाइलें खोजें",
   "Find a lecture, topic or file…": "व्याख्यान, विषय या फ़ाइल खोजें…",
@@ -825,20 +827,25 @@ html[lang="hi"] .b04-table th, html[lang="hi"] .b04-table td { overflow-wrap: an
 
   <section class="obt-answers-banner" id="obt-answers-release" aria-labelledby="obt-answers-title" hidden>
     <p class="exam-kicker">Post-test review · 4 December 2026</p>
-    <h2 id="obt-answers-title">BME Open Book Test — Hindi model answers</h2>
+    <h2 id="obt-answers-title">BME Open Book Test — model answers</h2>
     <p id="obt-answers-status" role="status">The answer set is being published. Please check again shortly.</p>
-    <a class="exam-display-link" id="obt-answers-open" href="./solutions/bme-obt-unit-v-hindi.html" hidden>Read Hindi model answers</a>
+    <div class="exam-display-links" aria-label="Model answers">
+      <a class="exam-display-link" id="obt-answers-open" href="./solutions/bme-obt-unit-v-hindi.html" hidden>Read Hindi model answers</a>
+      <a class="exam-display-link" id="obt-answers-open-en" href="./solutions/bme-obt-unit-v-english.html" hidden>Read English model answers</a>
+    </div>
   </section>
 <script>
 (function () {
   'use strict';
-  // This gates the homepage notice only. Before release, the answer file is not
-  // in the public repository at all; manipulating a device clock cannot reveal it.
+  // Each language link is revealed independently only after the release time
+  // and after its public HTML file is confirmed available.
   const releaseAt = Date.parse('2026-12-04T15:30:00+05:30');
   const card = document.getElementById('obt-answers-release');
-  const link = document.getElementById('obt-answers-open');
+  const links = ['obt-answers-open', 'obt-answers-open-en'].map(id => ({
+    element: document.getElementById(id), published: false
+  }));
   const status = document.getElementById('obt-answers-status');
-  let timeout = null, pending = false, published = false, attempts = 0;
+  let timeout = null, pending = false, attempts = 0;
   function clearScheduled() {
     if (timeout !== null) { clearTimeout(timeout); timeout = null; }
   }
@@ -847,28 +854,29 @@ html[lang="hi"] .b04-table th, html[lang="hi"] .b04-table td { overflow-wrap: an
     const remaining = releaseAt - Date.now();
     if (remaining > 0) {
       card.hidden = true;
-      link.hidden = true;
+      links.forEach(link => { link.element.hidden = true; });
       timeout = setTimeout(schedule, Math.min(remaining + 25, 3600000));
       return;
     }
     card.hidden = false;
-    if (published) { link.hidden = false; return; }
-    if (pending) return;
+    links.forEach(link => { link.element.hidden = !link.published; });
+    if (pending || links.every(link => link.published)) return;
     pending = true;
     attempts++;
-    fetch(link.href, { method: 'HEAD', cache: 'no-store' })
-      .then(response => {
-        if (response.ok && (response.headers.get('content-type') || '').includes('text/html')) {
-          published = true;
-          link.hidden = false;
-          status.textContent = window.bmeText('Available now: worked solutions for all 20 marks.');
-        }
-      })
-      .catch(() => {})
-      .finally(() => {
-        pending = false;
-        if (!published && attempts < 60) timeout = setTimeout(schedule, 30000);
-      });
+    Promise.all(links.filter(link => !link.published).map(link =>
+      fetch(link.element.href, { method: 'HEAD', cache: 'no-store' })
+        .then(response => {
+          if (response.ok && (response.headers.get('content-type') || '').includes('text/html')) {
+            link.published = true;
+            link.element.hidden = false;
+            status.textContent = window.bmeText('Available now: worked solutions for all 20 marks.');
+          }
+        })
+        .catch(() => {})
+    )).finally(() => {
+      pending = false;
+      if (links.some(link => !link.published) && attempts < 60) timeout = setTimeout(schedule, 30000);
+    });
   }
   schedule();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); });
