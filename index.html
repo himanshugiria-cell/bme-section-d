@@ -45,6 +45,10 @@
   "↓ B04 seating plan": "B04 बैठक व्यवस्था देखें",
   "Hindi question paper — display": "हिंदी प्रश्नपत्र — प्रदर्शित करें",
   "Seating plan: no sign-in. Hindi question paper: staff sign-in required.": "बैठक व्यवस्था के लिए लॉगिन आवश्यक नहीं। हिंदी प्रश्नपत्र के लिए शिक्षक का संस्थागत लॉगिन आवश्यक है।",
+  "Section D · Upcoming examination": "सेक्शन D · आगामी परीक्षा",
+  "BME End-term Examination (ETE)": "BME सत्रांत परीक्षा (ETE)",
+  "Wednesday, 6 January 2027": "बुधवार, 6 जनवरी 2027",
+  "Check the official examination timetable for reporting time and room.": "रिपोर्टिंग समय और कक्ष के लिए आधिकारिक परीक्षा समय-सारणी देखें।",
   "Post-test review · 4 December 2026": "परीक्षा के बाद पुनरावलोकन · 4 दिसंबर 2026",
   "BME Open Book Test — Hindi model answers": "BME ओपन बुक टेस्ट — हिंदी आदर्श उत्तर",
   "The answer set is being published. Please check again shortly.": "उत्तर प्रकाशित किए जा रहे हैं। कृपया थोड़ी देर में फिर देखें।",
@@ -664,6 +668,7 @@ h2 { font-weight: 600; }
 .obt-answers-banner { margin-top: 1rem; padding: 1rem 1.25rem; border: 1px solid var(--card-line); border-left: 4px solid var(--accent); border-radius: 9px; background: var(--accent-soft); }
 .obt-answers-banner h2 { font-size: 1.25rem; margin: .25rem 0; }
 .obt-answers-banner p { margin: .3rem 0 .65rem; color: var(--muted); }
+#ete-date-notice .ete-date { font-size: clamp(1.15rem, 2.8vw, 1.45rem); color: var(--ink); margin: .35rem 0; }
 
 @media (max-width: 560px) {
   .exam-banner { padding: .85rem .9rem; gap: .75rem; }
@@ -786,6 +791,35 @@ html[lang="hi"] .b04-table th, html[lang="hi"] .b04-table td { overflow-wrap: an
     document.addEventListener('visibilitychange', tick);
     window.addEventListener('pageshow', tick);
   }
+})();
+</script>
+
+  <section class="obt-answers-banner" id="ete-date-notice" aria-labelledby="ete-date-title" hidden>
+    <p class="exam-kicker">Section D · Upcoming examination</p>
+    <h2 id="ete-date-title">BME End-term Examination (ETE)</h2>
+    <p class="ete-date"><strong><time datetime="2027-01-06">Wednesday, 6 January 2027</time></strong></p>
+    <p>Check the official examination timetable for reporting time and room.</p>
+  </section>
+<script>
+(function () {
+  'use strict';
+  // Show the upcoming-exam notice after this OBT, using Indian Standard Time.
+  const showAt = Date.parse('2026-12-04T15:20:00+05:30');
+  const hideAt = Date.parse('2027-01-07T00:00:00+05:30');
+  const notice = document.getElementById('ete-date-notice');
+  let timer = null;
+  function updateNotice() {
+    if (timer !== null) { clearTimeout(timer); timer = null; }
+    const now = Date.now();
+    notice.hidden = now < showAt || now >= hideAt;
+    const boundary = now < showAt ? showAt : now < hideAt ? hideAt : null;
+    if (boundary !== null) {
+      timer = setTimeout(updateNotice, Math.min(boundary - now + 25, 3600000));
+    }
+  }
+  updateNotice();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) updateNotice(); });
+  window.addEventListener('pageshow', updateNotice);
 })();
 </script>
 
