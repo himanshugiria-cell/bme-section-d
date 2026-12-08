@@ -726,76 +726,6 @@ html[lang="hi"] .b04-table th, html[lang="hi"] .b04-table td { overflow-wrap: an
     <figure class="drawing"><img src="./assets/spur-gear.png" width="540" height="330" alt="Exploded mechanical drawing of a spur gear and shaft"><figcaption>Spur gear &amp; shaft assembly</figcaption></figure>
   </header>
 
-  <section class="exam-banner" id="obt-countdown-card" aria-labelledby="obt-countdown-title" hidden>
-    <div>
-      <p class="exam-kicker">Section D · Upcoming assessment</p>
-      <h2 id="obt-countdown-title">BME Open Book Test</h2>
-      <p class="exam-schedule"><time datetime="2026-12-04T14:20:00+05:30">Friday, 4 December 2026 · 2:20 PM</time> – <time datetime="2026-12-04T15:20:00+05:30">3:20 PM</time> IST</p>
-    </div>
-    <div class="exam-countdown-region">
-      <p class="exam-status" id="obt-status" role="status">Test starts in</p>
-      <div class="exam-countdown" id="obt-countdown" role="timer" aria-live="off" aria-label="Time remaining until the Open Book Test">
-        <div><strong id="obt-days">00</strong><span>Days</span></div>
-        <div><strong id="obt-hours">00</strong><span>Hours</span></div>
-        <div><strong id="obt-minutes">00</strong><span>Minutes</span></div>
-        <div><strong id="obt-seconds">00</strong><span>Seconds</span></div>
-      </div>
-    </div>
-    <div class="exam-display-links" aria-label="Classroom display">
-      <a class="exam-display-link" href="#b04-seating">↓ B04 seating plan</a>
-      <a class="exam-display-link" id="obt-hindi-display" href="https://drive.google.com/file/d/1KxonztdkGnu9t9foAxhh3wq6GM4UA9Oy/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" hidden>Hindi question paper — display</a>
-      <p>Seating plan: no sign-in. Hindi question paper: staff sign-in required.</p>
-    </div>
-  </section>
-
-<script>
-(function () {
-  'use strict';
-  // Fixed Indian Standard Time, independent of the viewer's time zone.
-  const starts = Date.parse('2026-12-04T14:20:00+05:30');
-  const ends = Date.parse('2026-12-04T15:20:00+05:30');
-  const card = document.getElementById('obt-countdown-card');
-  const timer = document.getElementById('obt-countdown');
-  const status = document.getElementById('obt-status');
-  const hindiLink = document.getElementById('obt-hindi-display');
-  const fields = ['days', 'hours', 'minutes', 'seconds'].map(part => document.getElementById('obt-' + part));
-  let interval = null;
-  let priorStatus = '';
-  function updateStatus(next) {
-    if (next !== priorStatus) { status.textContent = window.bmeText(next); priorStatus = next; }
-  }
-  function tick() {
-    const now = Date.now();
-    if (now >= ends) {
-      card.hidden = true;
-      hindiLink.hidden = true;
-      if (interval !== null) { clearInterval(interval); interval = null; }
-      return;
-    }
-    card.hidden = false;
-    if (now >= starts) {
-      timer.hidden = true;
-      hindiLink.hidden = false;
-      updateStatus('Open Book Test in progress');
-      return;
-    }
-    timer.hidden = false;
-    hindiLink.hidden = true;
-    updateStatus('Test starts in');
-    // Round up so the timer never displays zero before the scheduled start.
-    const remaining = Math.ceil((starts - now) / 1000);
-    const values = [Math.floor(remaining / 86400), Math.floor(remaining / 3600) % 24, Math.floor(remaining / 60) % 60, remaining % 60];
-    fields.forEach((el, i) => { el.textContent = String(values[i]).padStart(2, '0'); });
-  }
-  tick();
-  if (Date.now() < ends) {
-    interval = setInterval(tick, 1000);
-    document.addEventListener('visibilitychange', tick);
-    window.addEventListener('pageshow', tick);
-  }
-})();
-</script>
-
   <section class="obt-answers-banner" id="ete-date-notice" aria-labelledby="ete-date-title" hidden>
     <p class="exam-kicker">Section D · Upcoming examination</p>
     <h2 id="ete-date-title">BME End-term Examination (ETE)</h2>
@@ -825,65 +755,6 @@ html[lang="hi"] .b04-table th, html[lang="hi"] .b04-table td { overflow-wrap: an
 })();
 </script>
 
-  <section class="obt-answers-banner" id="obt-answers-release" aria-labelledby="obt-answers-title" hidden>
-    <p class="exam-kicker">Post-test review · 4 December 2026</p>
-    <h2 id="obt-answers-title">BME Open Book Test — model answers</h2>
-    <p id="obt-answers-status" role="status">The answer set is being published. Please check again shortly.</p>
-    <div class="exam-display-links" aria-label="Model answers">
-      <a class="exam-display-link" id="obt-answers-open" href="./solutions/bme-obt-unit-v-hindi.html" hidden>Read Hindi model answers</a>
-      <a class="exam-display-link" id="obt-answers-open-en" href="./solutions/bme-obt-unit-v-english.html" hidden>Read English model answers</a>
-    </div>
-  </section>
-<script>
-(function () {
-  'use strict';
-  // Each language link is revealed independently only after the release time
-  // and after its public HTML file is confirmed available.
-  const releaseAt = Date.parse('2026-12-04T15:30:00+05:30');
-  const card = document.getElementById('obt-answers-release');
-  const links = ['obt-answers-open', 'obt-answers-open-en'].map(id => ({
-    element: document.getElementById(id), published: false
-  }));
-  const status = document.getElementById('obt-answers-status');
-  let timeout = null, pending = false, attempts = 0;
-  function clearScheduled() {
-    if (timeout !== null) { clearTimeout(timeout); timeout = null; }
-  }
-  function schedule() {
-    clearScheduled();
-    const remaining = releaseAt - Date.now();
-    if (remaining > 0) {
-      card.hidden = true;
-      links.forEach(link => { link.element.hidden = true; });
-      timeout = setTimeout(schedule, Math.min(remaining + 25, 3600000));
-      return;
-    }
-    card.hidden = false;
-    links.forEach(link => { link.element.hidden = !link.published; });
-    if (pending || links.every(link => link.published)) return;
-    pending = true;
-    attempts++;
-    Promise.all(links.filter(link => !link.published).map(link =>
-      fetch(link.element.href, { method: 'HEAD', cache: 'no-store' })
-        .then(response => {
-          if (response.ok && (response.headers.get('content-type') || '').includes('text/html')) {
-            link.published = true;
-            link.element.hidden = false;
-            status.textContent = window.bmeText('Available now: worked solutions for all 20 marks.');
-          }
-        })
-        .catch(() => {})
-    )).finally(() => {
-      pending = false;
-      if (links.some(link => !link.published) && attempts < 60) timeout = setTimeout(schedule, 30000);
-    });
-  }
-  schedule();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); });
-  window.addEventListener('pageshow', schedule);
-})();
-</script>
-
   <div class="library-head"><h2>Course library</h2><div class="search">
     <label for="q" class="sr">Search all files</label>
     <input id="q" type="search" placeholder="Find a lecture, topic or file…" autocomplete="off" enterkeyhint="search">
@@ -907,41 +778,14 @@ html[lang="hi"] .b04-table th, html[lang="hi"] .b04-table td { overflow-wrap: an
     <section id="panel-search" aria-live="polite" hidden></section>
   </main><aside class="rail" aria-label="Class notices and resources">  <section id="notices" class="notices" aria-label="Notices" hidden></section>
 
-  <section class="notices" aria-labelledby="teaching-feedback">
-    <h2 id="teaching-feedback">Teaching feedback</h2>
-    <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSfEgEA5e8-QxY1uFKBHGnFptkQpMDMTJIoaVZsGO6s0SeBOjQ/viewform">Share anonymous feedback on my teaching</a> in English or Hindi. The form takes about three minutes.</p>
-  </section>
-
   <section class="notices" aria-labelledby="obt-reading">
     <h2 id="obt-reading">Unit V reading</h2>
+    <p>BME Open Book Test model answers · <a href="./solutions/bme-obt-unit-v-hindi.html">हिंदी</a> / <a href="./solutions/bme-obt-unit-v-english.html">English</a></p>
     <p>For thermodynamics and IC engines, see Chapters 1 and 6 of Pravin Kumar’s <cite>Basic Mechanical Engineering</cite> (2nd edition). <a href="https://www.pearsoned.co.in/prc/book/pravin-kumar-basic-mechanical-engineering-2e--2/9789386873293">View the Pearson book listing</a> or check the Central Library for a copy.</p>
     <p>For electric and hybrid vehicle basics, see the <a href="https://nptel.ac.in/courses/108103009">IIT Guwahati course on NPTEL</a>.</p>
   </section>
 
 </aside></div>
-
-  <section class="b04-seating" id="b04-seating" aria-labelledby="b04-seating-title">
-    <p class="exam-kicker">Open Book Test · Friday, 4 December 2026</p>
-    <h2 id="b04-seating-title">Room B04 — classroom seating</h2>
-    <p><strong>D1 and D2 · 41 students.</strong> Find the last three digits of your college registration number in the chart.</p>
-    <div class="b04-board">FRONT / BOARD</div>
-    <table class="b04-table" aria-label="B04 seating plan — last three digits of each registration number">
-      <thead><tr><th scope="col">Row</th><th scope="col">Left 1</th><th scope="col">Left 2</th><th scope="col">Centre</th><th scope="col">Right 1</th><th scope="col">Right 2</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">1</th><td>009</td><td>026</td><td>041</td><td>029</td><td>008</td></tr>
-        <tr><th scope="row">2</th><td>003</td><td>042</td><td class="unused-seat" aria-label="Unused">—</td><td>017</td><td>025</td></tr>
-        <tr><th scope="row">3</th><td>038</td><td>006</td><td>032</td><td>013</td><td>035</td></tr>
-        <tr><th scope="row">4</th><td>028</td><td>005</td><td class="unused-seat" aria-label="Unused">—</td><td>015</td><td>004</td></tr>
-        <tr><th scope="row">5</th><td>037</td><td>048</td><td>007</td><td>001</td><td>014</td></tr>
-        <tr><th scope="row">6</th><td>020</td><td>018</td><td class="unused-seat" aria-label="Unused">—</td><td>012</td><td>043</td></tr>
-        <tr><th scope="row">7</th><td>031</td><td>045</td><td>011</td><td>046</td><td>019</td></tr>
-        <tr><th scope="row">8</th><td>030</td><td>010</td><td class="unused-seat" aria-label="Unused">—</td><td>036</td><td>021</td></tr>
-        <tr><th scope="row">9</th><td>033</td><td>039</td><td>023</td><td>034</td><td>044</td></tr>
-      </tbody>
-    </table>
-    <p class="b04-legend">Count rows from the board, and positions from left to right while facing it. The bench positions are indicative; follow the invigilator. A dash denotes an unused place.</p>
-    <div class="b04-links"><a href="#course-top">↑ Back to top</a><a href="https://drive.google.com/file/d/1fWJmfUa4f-VFHynExQOMtUP-YHalEVPN/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Staff: original page 2 PDF</a></div>
-  </section>
 
   <footer id="foot"></footer>
 </div>
@@ -1072,14 +916,6 @@ const ASSIGNMENTS = [
    Example: { date:'2026-09-25', text:'Unit III quiz in class on Friday.', until:'2026-09-26', link:'', linkText:'' }
    A notice disappears after its "until" date. */
 const ANNOUNCEMENTS = [
-  { date:'2026-12-01', text:'Section D: Please submit BME Assignment 5 by Friday, 4 December 2026. Your BME Open Book Test is on the same day. Submit your assignment only in Room B08 (Workshop). Collect your copy from the same room at least 48 hours after submission.', until:'2026-12-06', link:'#obt-reading', linkText:'Reading list' },
-  { date:'2026-11-25', text:'Assignment 5 for Unit V (Thermodynamics and IC Engines) is available in the combined assignment document.', until:'', link:'https://drive.google.com/file/d/1xEtnJbreBgcfAoipnmi3_E8RTEdpFbdH/view', linkText:'Open combined assignments' },
-  { date:'2026-11-16', text:'Assignment 4 for Unit IV covers belt drives and gear trains.', until:'', link:'./assignments/assignment-4.pdf', linkText:'Open Assignment 4' },
-  { date:'2026-10-25', text:'Assignment 3 for Unit III is now available. Use the Unit III study guide and Lectures 1–5 alongside it.', until:'', link:'https://drive.google.com/file/d/1Y4zc8TwYy-DoByU36OxaE3GBWmqReLZw/view', linkText:'Open Assignment 3' },
-  { date:'2026-10-16', text:'New Unit III study guide: read it with Unit III Lectures 1–5. Earlier Unit III slides remain available as extra reference material.', until:'', link:'./notes/unit-iii-study-guide.html', linkText:'Open Unit III study guide' },
-  { date:'2026-10-09', text:'New Units I–II supplementary notes: expanded DC/stepper/servo explanations, control and robotics, and manufacturing clarifications. Read them with the existing notes and slides; study-together guidance is shown under each unit.', until:'', link:'./notes/unit-i-supplement.html', linkText:'Read Unit I supplement' },
-  { date:'2026-10-03', text:'Units I and II revision: attempt the 15-question quiz after the Unit II class on Monday, 5 October. Note difficult questions for our review on Friday, 9 October.', until:'2026-10-09', link:'https://forms.gle/UpExVCr2re2QYAJd6', linkText:'Open revision quiz' },
-  { date:'2026-10-03', text:'Unit II follow-up: revisit the Manufacturing Processes slides and notes, especially any questions you found difficult in the in-class quiz.', until:'2026-10-10', link:'', linkText:'' }
 ];
 
 const COURSE = {
