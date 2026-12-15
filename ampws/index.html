@@ -1,0 +1,520 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AMPWS · Workshop Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f4f5ef;color:#172f32;font:17px/1.55 system-ui}main,header{max-width:1080px;margin:auto;padding:0 5%}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{height:78px;font-weight:800}small,label{font: bold 13px monospace;letter-spacing:1px;text-transform:uppercase}article{background:#113f40;color:white;border-radius:22px;padding:5%;display:flex;align-items:center;justify-content:space-between}h1{font-size:clamp(32px,5vw,58px);line-height:1.04;letter-spacing:-.05em;margin:18px 0}article small{color:#c9ed80}article p{max-width:435px;margin-bottom:0;color:#def0e8}svg{width:36%}button,select,summary{font:inherit;font-weight:650;cursor:pointer;color:inherit}button,select{background:white;border:1px solid #cbd5cc;border-radius:12px;padding:11px 16px}button:hover,summary:hover{color:#02705c}button.on,.go{background:#c9ed80;color:#16382e;border-color:transparent}nav{justify-content:flex-start;margin:24px 0}nav button{flex:auto}details,.box{background:white;border-radius:14px;padding:18px 22px;margin:12px 0;border:1px solid #dde2d9}details p{margin-bottom:0;color:#345857}summary::marker{color:#12816b}footer{padding:32px 0;font-size:14px}h2{margin:10px 0;font-size:24px}select{max-width:100%}.answer{display:block;text-align:left;width:100%;margin:8px 0}.bad{background:#ffe1d9}.good{background:#d7f4c2}canvas{width:100%;min-width:680px}.scroll{overflow:auto}progress{accent-color:#14775f;width:100%} @media(max-width:650px){svg{display:none}article{padding:24px}nav{gap:6px}nav button{font-size:14px;padding:10px}header{height:60px}small{font-size:11px}.box,details{padding:15px}}
+</style>
+<header><span>◩ &nbsp; AMPWS</span><small>PIET &nbsp; / &nbsp; Jaipur</small></header>
+<main><article><div><small>Advanced Manufacturing Practices Workshop</small><h1>Workshop Studio</h1><p>D3 · Before your practical, review the three exam traps below. The other sections are optional.</p></div>
+<svg viewBox="0 0 300 210" fill="none" stroke="#c9ed80" stroke-width="2" aria-label="Isometric drawing of a drilled mounting block"><defs><pattern id="g" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#fff" opacity=".25" stroke="none"/></pattern></defs><path fill="url(#g)" stroke="none" d="M0 0H300V210H0Z"/><path fill="#296363" d="M32 110L150 48 268 110 150 172Z"/><path d="M32 110V136L150 198 268 136V110M150 172V198"/><g fill="#113f40"><ellipse cx="71" cy="110" rx="12" ry="6"/><ellipse cx="229" cy="110" rx="12" ry="6"/><ellipse cx="150" cy="150" rx="12" ry="6"/><path d="M95 60V104A55 28 0 0 0 205 104V60"/><ellipse cx="150" cy="60" rx="55" ry="28" fill="#649585"/><ellipse cx="150" cy="60" rx="29" ry="15"/></g><path stroke="white" stroke-width="1" stroke-dasharray="7 4" d="M150 4V140M48 60H252M35 76L220 174M266 76L80 174"/></svg></article>
+<nav id="tabs"></nav><section id="panel"></section><footer>PIET Jaipur · Revision aid for supervised workshop classes. Follow your lab manual and instructor’s directions.</footer></main><script>
+      const FLASHCARDS = [
+        {
+          id: 1,
+          shop: 'Machine Shop Practice',
+          badgeColor: 'bg-blue-100 text-blue-800 border-blue-200',
+          frontTitle: 'Lathe Cutting Speed Formula',
+          frontFormula: 'V = (π × D × N) / 1000  [m/min]',
+          frontSub: 'Turning, Facing & Chamfering on Mild Steel',
+          definition: 'Surface speed of the rotating workpiece past the single-point cutting tool, where D is diameter (mm) and N is spindle speed (RPM).',
+          examTip: 'Smaller diameter workpieces need a higher RPM (N) for the same cutting speed V; use the chamfer angle specified on the drawing.'
+        },
+        {
+          id: 2,
+          shop: 'Fitting Shop',
+          badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+          frontTitle: 'Tap Drill Size (Metric Thread)',
+          frontFormula: 'TDS ≈ Major Dia (d) − Pitch (p)',
+          frontSub: 'Square Notch, Drilling & Tapping on MS',
+          definition: 'Drilling a hole slightly smaller than the major thread diameter so the tap can cut crisp internal threads without snapping.',
+          examTip: 'Never skip cutting fluid during MS drilling/tapping, and reverse the tap slightly every half-turn to break chips and prevent tap breakage.'
+        },
+        {
+          id: 3,
+          shop: 'Welding & Sheet Metal',
+          badgeColor: 'bg-amber-100 text-amber-900 border-amber-300',
+          frontTitle: 'Arc Welding vs. Soldering / Brazing',
+          frontFormula: 'Arc Weld: Base Melts  |  Solder: < 450°C',
+          frontSub: 'Lap & Butt Joints • GI Sheet Mechanical Joint',
+          definition: 'Arc welding fuses parent metal edges using an electric arc; soldering joins GI sheet joints below 450°C using filler alloy + flux without melting base metal.',
+          examTip: 'For GI sheet soldering, clean zinc/oxide thoroughly and apply acidic/active flux (like ZnCl₂) so solder wets the seam cleanly.'
+        },
+        {
+          id: 4,
+          shop: 'Carpentry & LASER Cutting',
+          badgeColor: 'bg-violet-100 text-violet-800 border-violet-200',
+          frontTitle: 'T-Lap Joint & LASER Kerf',
+          frontFormula: 'Joint = Half-Thickness Recess  |  Kerf = Width of cut',
+          frontSub: 'Soft Wood T-Lap • MDF / Acrylic LASER Cut',
+          definition: 'A T-lap joint mates two softwood members flush by cutting a half-depth housing; LASER cutting uses a focused beam to cut/engrave MDF or acrylic.',
+          examTip: 'Remove protective film on acrylic before engraving if needed per shop guide, and avoid PVC in laser cutters due to toxic chlorine fumes.'
+        },
+        {
+          id: 5,
+          shop: 'Foundry Shop',
+          badgeColor: 'bg-rose-100 text-rose-800 border-rose-200',
+          frontTitle: 'Moulding Sand Key Properties',
+          frontFormula: 'Green Strength • Permeability • Refractoriness',
+          frontSub: 'Foundry Tools & Sand Testing',
+          definition: 'Green strength holds mould shape when moist; permeability lets trapped gases escape; refractoriness resists molten metal heat without fusing.',
+          examTip: 'Too much moisture or over-ramming lowers sand permeability, causing gas blowholes in castings.'
+        },
+        {
+          id: 6,
+          shop: 'Machine & 3D Printing Shop',
+          badgeColor: 'bg-cyan-100 text-cyan-900 border-cyan-300',
+          frontTitle: 'Shaper Quick-Return & .STL Slicing',
+          frontFormula: 'Forward = Cutting  |  Return = Faster Idle',
+          frontSub: 'Drilling, Shaping, Grinding & AutoCAD → 3D Print',
+          definition: 'A shaper uses a quick-return mechanism to speed up the idle return stroke; 3D printing exports AutoCAD geometry to .STL/mesh and slices into layers.',
+          examTip: 'Grinding uses hard abrasive wheels for fine finish/hardened steel, whereas shaping uses a single-point tool for flat/grooved surfaces.'
+        }
+      ];
+
+      const QUIZ_QUESTIONS = [
+        {
+          id: 1,
+          topic: 'Machine Shop — Lathe',
+          question: 'In lathe turning of a mild steel bar, which operation squares off the end face perpendicular to the axis of rotation?',
+          options: [
+            'Facing',
+            'Knurling',
+            'Parting-off',
+            'Taper boring'
+          ],
+          correctIndex: 0,
+          explanation: 'Facing feeds the tool radially across the end of the rotating workpiece to create a flat, square end surface.'
+        },
+        {
+          id: 2,
+          topic: 'Fitting Shop',
+          question: 'When cutting a square notch and tapping a hole in a mild steel specimen, why use the recommended metric cutting-tap drill size (TDS ≈ d − p)?',
+          options: [
+            'To make the bolt loose enough to spin freely',
+            'To leave enough metal for threads while reducing tap torque and breakage risk',
+            'Because drill bits cannot make small holes in mild steel',
+            'To eliminate the need for a tap wrench'
+          ],
+          correctIndex: 1,
+          explanation: 'A properly sized tap drill leaves the material needed for adequate thread engagement without overloading and snapping the tap.'
+        },
+        {
+          id: 3,
+          topic: 'Welding Shop',
+          question: 'What is the key difference between a Lap Joint and a Butt Joint in arc welding?',
+          options: [
+            'Lap joints overlap edges; butt joints align edges in the same plane',
+            'Butt joints never use filler metal; lap joints always use gas torches',
+            'Lap joints are only for plastics; butt joints are only for wood',
+            'There is no difference; they are two names for the same joint'
+          ],
+          correctIndex: 0,
+          explanation: 'A lap joint overlaps two workpieces face-to-face, whereas a butt joint places their edges end-to-end in roughly the same plane.'
+        },
+        {
+          id: 4,
+          topic: 'Sheet Metal Shop',
+          question: 'When preparing a mechanical junction on a G.I. (galvanized iron) sheet and soldering it, what is the role of flux?',
+          options: [
+            'To melt the galvanized steel base plate completely',
+            'To remove surface oxides and promote clean wetting by molten solder',
+            'To replace the soldering iron heat source',
+            'To permanently magnetize the sheet metal seam'
+          ],
+          correctIndex: 1,
+          explanation: 'Flux cleans oxide films from the metal surface and prevents re-oxidation during heating so solder flows smoothly into the joint.'
+        },
+        {
+          id: 5,
+          topic: 'Carpentry & LASER Cutting',
+          question: 'In a softwood T-lap joint made to drawing dimensions, how deep is the housing cut on each mating piece for a flush joint?',
+          options: [
+            'Full thickness on both pieces',
+            'One-fourth thickness on one piece only',
+            'Half the thickness (t/2) of the stock so the combined thickness equals t',
+            'Twice the thickness of the softwood'
+          ],
+          correctIndex: 2,
+          explanation: 'Cutting a half-thickness (t/2) recess allows the two softwood pieces to interlock flush with total thickness equal to a single piece.'
+        },
+        {
+          id: 6,
+          topic: 'Carpentry & LASER Cutting',
+          question: 'Which statement best describes cutting and engraving on MDF or acrylic using a LASER cutting machine?',
+          options: [
+            'A focused high-energy beam vaporizes or melts along vector/raster paths without physical blade contact',
+            'A rotating twist drill mills the acrylic sheet from underneath',
+            'Sand casting is used to pour liquid acrylic into a mould',
+            'Cold chiseling is required after laser cutting to separate parts'
+          ],
+          correctIndex: 0,
+          explanation: 'Laser cutting uses a concentrated beam to cut or engrave non-metallic sheets like MDF and acrylic with high precision and minimal mechanical force.'
+        },
+        {
+          id: 7,
+          topic: 'Foundry Shop',
+          question: 'Which property of moulding sand allows gases generated during pouring to escape through the sand grains instead of causing defects?',
+          options: [
+            'Permeability',
+            'Hardness of pattern',
+            'Specific gravity',
+            'Thermal conductivity of steel'
+          ],
+          correctIndex: 0,
+          explanation: 'Permeability is the porous ability of compacted moulding sand to let air and mould gases vent out safely during casting.'
+        },
+        {
+          id: 8,
+          topic: 'Machine & 3D Printing Shop',
+          question: 'What is the typical workflow from an AutoCAD model to a physical part on a desktop 3D printer?',
+          options: [
+            'AutoCAD → .STL / mesh export → Slicer software (G-code) → Layer-by-layer 3D printing',
+            'AutoCAD → Arc welding electrode → Sand rammer → Lathe chuck',
+            'AutoCAD → Wood planer → Tap wrench → Surface grinder',
+            'AutoCAD → Brazing flux → Hacksaw frame → Vernier caliper'
+          ],
+          correctIndex: 0,
+          explanation: '3D models from CAD are exported (commonly as STL), sliced into horizontal layers to generate G-code, and built layer by layer.'
+        }
+      ];
+
+      const EXAM_TRAPS = [
+        {
+          id: 1,
+          shop: 'Machine Shop & Fitting',
+          trapTitle: 'Trap #1: Leaving Chuck Key in Lathe or Using a Loose Workpiece',
+          mistake: 'Students sometimes leave the chuck key in a 3-jaw lathe chuck after tightening, or clamp a long/unsupported bar lightly while taking a heavy roughing cut.',
+          fix: 'Remove the chuck key immediately after tightening—a spinning chuck key is a high-speed projectile! Always ensure firm clamping, minimal overhang, and eye protection before starting the spindle.'
+        },
+        {
+          id: 2,
+          shop: 'Welding & Sheet Metal',
+          trapTitle: 'Trap #2: Starting Arc Welding Without Shielding Eyes or Clamping Ground',
+          mistake: 'Students strike an arc before lowering their welding helmet filter shade, or attach the earth/ground clamp onto a painted/dirty surface far from the joint.',
+          fix: 'Always wear proper eye/face protection (UV/IR filter shade) and body PPE before striking an arc, and clamp the work return lead cleanly to bare metal for a steady arc.'
+        },
+        {
+          id: 3,
+          shop: 'Foundry, Carpentry & 3D Printing',
+          trapTitle: 'Trap #3: Ramming Sand Too Hard ("Dead" Permeability) or Wrong CAD Units',
+          mistake: 'In foundry lab, students hammer green sand rock-hard thinking tighter is always better; in 3D printing, students export AutoCAD drawings in wrong units (inches vs. mm) or unclosed meshes.',
+          fix: 'Ram moulding sand evenly—not excessively—so gas can escape (high permeability) while keeping mould shape; verify millimeters and solid/watertight geometry before slicing.'
+        }
+      ];
+
+      const SCHEMATICS = [
+        {
+          id: 'lathe',
+          label: 'Live Shop Schematic: Lathe Turning, Facing & 45° Chamfer',
+          draw: drawLatheSchematic
+        },
+        {
+          id: 'joints',
+          label: 'Live Shop Schematic: Carpentry T-Lap & Weld / GI Sheet Joint',
+          draw: drawJointsSchematic
+        },
+        {
+          id: 'foundry-fitting',
+          label: 'Live Shop Schematic: Moulding Flask & Drilled/Tapped Boss',
+          draw: drawFoundryFittingSchematic
+        }
+      ];
+      function drawLatheSchematic(ctx, w, h) {
+        const midY = h * 0.56;
+
+        // Centerline axis
+        ctx.save();
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([8, 5, 2, 5]);
+        ctx.beginPath();
+        ctx.moveTo(20, midY);
+        ctx.lineTo(w - 20, midY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Chuck on left
+        const chuckW = Math.min(68, w * 0.14);
+        const chuckH = Math.min(96, h * 0.56);
+        ctx.fillStyle = '#1E293B';
+        ctx.strokeStyle = '#0F172A';
+        ctx.lineWidth = 2;
+        ctx.fillRect(28, midY - chuckH / 2, chuckW, chuckH);
+        ctx.strokeRect(28, midY - chuckH / 2, chuckW, chuckH);
+
+        // Jaws
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(28 + chuckW - 10, midY - chuckH / 2 - 4, 14, 14);
+        ctx.fillRect(28 + chuckW - 10, midY + chuckH / 2 - 10, 14, 14);
+
+        // Workpiece (Stepped bar with 45-deg chamfer on right tip)
+        const startX = 28 + chuckW + 4;
+        const barLen = Math.min(220, w * 0.42);
+        const stepX = startX + barLen * 0.55;
+        const tipX = startX + barLen;
+        const chamfer = Math.min(12, h * 0.07);
+
+        const rBig = Math.min(28, h * 0.17);
+        const rSmall = Math.min(20, h * 0.12);
+
+        ctx.fillStyle = '#CBD5E1';
+        ctx.strokeStyle = '#0F172A';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(startX, midY - rBig);
+        ctx.lineTo(stepX, midY - rBig);
+        ctx.lineTo(stepX, midY - rSmall);
+        ctx.lineTo(tipX - chamfer, midY - rSmall);
+        ctx.lineTo(tipX, midY - rSmall + chamfer);
+        ctx.lineTo(tipX, midY + rSmall - chamfer);
+        ctx.lineTo(tipX - chamfer, midY + rSmall);
+        ctx.lineTo(stepX, midY + rSmall);
+        ctx.lineTo(stepX, midY + rBig);
+        ctx.lineTo(startX, midY + rBig);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Single-point cutting tool tip
+        const toolX = stepX + (tipX - stepX) * 0.45;
+        const toolY = midY - rSmall - 14;
+        ctx.fillStyle = '#F59E0B';
+        ctx.beginPath();
+        ctx.moveTo(toolX - 18, toolY - 16);
+        ctx.lineTo(toolX + 14, toolY - 16);
+        ctx.lineTo(toolX, toolY + 11);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Feed arrow
+        ctx.strokeStyle = '#2563EB';
+        ctx.fillStyle = '#2563EB';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(toolX + 18, toolY - 6);
+        ctx.lineTo(toolX - 16, toolY - 6);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(toolX - 22, toolY - 6);
+        ctx.lineTo(toolX - 14, toolY - 10);
+        ctx.lineTo(toolX - 14, toolY - 2);
+        ctx.closePath();
+        ctx.fill();
+
+        // Labels
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.fillText('3-Jaw Chuck', 24, 24);
+        ctx.fillStyle = '#2563EB';
+        ctx.fillText('Turning Feed', toolX - 24, toolY - 22);
+        ctx.fillStyle = '#7C3AED';
+        ctx.fillText('45° Chamfer', Math.min(tipX - 25, w - 105), midY + rSmall + 24);
+        ctx.fillStyle = '#0F172A';
+        ctx.fillText('Facing Plane', tipX + 10, midY - 6);
+
+        ctx.restore();
+      }
+
+      function drawJointsSchematic(ctx, w, h) {
+        const panelW = w / 2;
+
+        // Left half: Carpentry T-Lap Joint
+        ctx.save();
+        const lx = panelW * 0.5;
+        const ly = h * 0.55;
+
+        // Vertical stem
+        ctx.fillStyle = '#FDE68A';
+        ctx.strokeStyle = '#78350F';
+        ctx.lineWidth = 2;
+        ctx.fillRect(lx - 18, ly - 16, 36, 56);
+        ctx.strokeRect(lx - 18, ly - 16, 36, 56);
+
+        // Horizontal crossbar with half-lap notch
+        ctx.fillStyle = '#FBBF24';
+        ctx.fillRect(lx - 66, ly - 32, 132, 24);
+        ctx.strokeRect(lx - 66, ly - 32, 132, 24);
+
+        // Wood grain lines
+        ctx.strokeStyle = '#D97706';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(lx - 58, ly - 24);
+        ctx.lineTo(lx + 58, ly - 24);
+        ctx.moveTo(lx - 58, ly - 15);
+        ctx.lineTo(lx + 58, ly - 15);
+        ctx.stroke();
+
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Carpentry: Softwood T-Lap Joint', lx, 24);
+        ctx.fillStyle = '#78350F';
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.fillText('Half-thickness (t/2) flush housing', lx, h - 14);
+
+        // Divider
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(panelW, 12);
+        ctx.lineTo(panelW, h - 12);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Right half: Weld / GI Sheet Joint
+        const rx = panelW + panelW * 0.5;
+        const ry = h * 0.56;
+
+        // Plate 1
+        ctx.fillStyle = '#E2E8F0';
+        ctx.strokeStyle = '#0F172A';
+        ctx.lineWidth = 2;
+        ctx.fillRect(rx - 75, ry - 12, 75, 16);
+        ctx.strokeRect(rx - 75, ry - 12, 75, 16);
+
+        // Plate 2
+        ctx.fillRect(rx, ry - 12, 75, 16);
+        ctx.strokeRect(rx, ry - 12, 75, 16);
+
+        // Weld / Solder bead at root
+        ctx.fillStyle = '#F43F5E';
+        ctx.beginPath();
+        ctx.arc(rx, ry - 12, 9, Math.PI, 0);
+        ctx.fill();
+
+        // Spark / Arc indicator above
+        ctx.strokeStyle = '#2563EB';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(rx, ry - 44);
+        ctx.lineTo(rx, ry - 23);
+        ctx.stroke();
+
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.fillText('Welding & GI Sheet Seam', rx, 24);
+        ctx.fillStyle = '#BE123C';
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.fillText('Butt / Lap Weld & Fluxed Solder Joint', rx, h - 14);
+
+        ctx.restore();
+      }
+
+      function drawFoundryFittingSchematic(ctx, w, h) {
+        const panelW = w / 2;
+
+        // Left half: Moulding Flask cross-section
+        ctx.save();
+        const lx = panelW * 0.5;
+        const boxW = Math.min(150, panelW * 0.68);
+        const boxH = Math.min(82, h * 0.48);
+        const bx = lx - boxW / 2;
+        const by = h * 0.5 - boxH / 2 + 4;
+
+        // Sand fill
+        ctx.fillStyle = '#FDE68A';
+        ctx.fillRect(bx, by, boxW, boxH);
+
+        // Mould cavity
+        ctx.fillStyle = '#FEF9C3';
+        ctx.beginPath();
+        ctx.ellipse(lx, by + boxH * 0.55, boxW * 0.22, boxH * 0.22, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Cope & Drag outline
+        ctx.strokeStyle = '#0F172A';
+        ctx.lineWidth = 2.2;
+        ctx.strokeRect(bx, by, boxW, boxH / 2);
+        ctx.strokeRect(bx, by + boxH / 2, boxW, boxH / 2);
+
+        // Sprue / Pouring basin
+        ctx.fillStyle = '#F59E0B';
+        ctx.fillRect(lx + boxW * 0.28, by - 8, 12, boxH * 0.6);
+        ctx.strokeRect(lx + boxW * 0.28, by - 8, 12, boxH * 0.6);
+
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Foundry: Cope, Drag & Sprue', lx, 24);
+        ctx.fillStyle = '#92400E';
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.fillText('Permeability + Green Strength', lx, h - 14);
+
+        // Divider
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(panelW, 12);
+        ctx.lineTo(panelW, h - 12);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Right half: Fitting Square Notch + Tapped Hole
+        const rx = panelW + panelW * 0.5;
+        const px = rx - 58;
+        const py = h * 0.5 - 34;
+
+        ctx.fillStyle = '#CBD5E1';
+        ctx.strokeStyle = '#0F172A';
+        ctx.lineWidth = 2;
+        ctx.fillRect(px, py, 116, 68);
+        ctx.strokeRect(px, py, 116, 68);
+
+        // Square notch cutout on top-right
+        ctx.fillStyle = '#F8FAFC';
+        ctx.fillRect(px + 78, py, 38, 28);
+        ctx.strokeRect(px + 78, py, 38, 28);
+
+        // Tapped hole circle on left
+        ctx.fillStyle = '#1E293B';
+        ctx.beginPath();
+        ctx.arc(px + 34, py + 34, 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#10B981';
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.arc(px + 34, py + 34, 19, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.fillText('Fitting: Notch, Drill & Tap', rx, 24);
+        ctx.fillStyle = '#047857';
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.fillText('Filed Flat Faces • TDS ≈ d − p', rx, h - 14);
+
+        ctx.restore();
+      }
+const shops=['Lathe','Fitting','Arc welding','Sheet metal','Carpentry','Laser cutting','Foundry','3D printing']
+const extra=[
+['What changes in straight turning?','The tool travels parallel to the spindle axis and reduces the outside diameter.','At 500 rpm, what is the cutting speed for a 20 mm bar?','π × 20 × 500 / 1000 ≈ 31.4 m/min.'],
+['How does a tap differ from a die?','A tap cuts internal threads in a hole. A die cuts external threads on a rod.','Estimate the tap drill size for M10 × 1.5.','For a metric cutting tap, subtract pitch from nominal diameter. 10 − 1.5 = 8.5 mm.'],
+['What does the electrode coating do?','It produces shielding gases and a slag covering that protect hot metal from the atmosphere.','What is tack welding?','Short welds hold parts in alignment before the main weld.'],
+['Does the sheet melt in soldering?','The filler melts and wets the solid sheet. The base metal stays solid.','What is a hem?','A sheet edge folded back on itself to stiffen the edge and conceal the sharp cut.'],
+['How do you check a right angle?','Place the stock of a try square against the reference edge and look for a gap along the blade.','For two 20 mm thick pieces, how deep is each half-lap recess?','10 mm in each piece. The two remaining 10 mm sections overlap to give 20 mm overall.'],
+['What is kerf?','The width of material removed by a cut. It affects the fit of mating parts.','Why make a test cut?','It lets you measure the actual kerf and check the fit before cutting the final profile.'],
+['What are cope and drag?','The cope is the upper half of the moulding flask and the drag is the lower half.','How does a riser differ from a sprue?','A sprue carries metal down into the gating system. A riser supplies extra liquid metal as the casting solidifies and shrinks.'],
+['What does an STL file describe?','A mesh of triangular facets representing the surface of the model.','What happens if you reduce layer height?','Sloped surfaces usually look smoother. More layers are required for the same height, often increasing print time.']]
+const modes=['Viva','Flashcards','Drawings','Exam traps','Timed quiz']
+let shop=0,fig=0,i=0,score=0,left=90,timer,locked,paused
+function show(m=0){
+clearInterval(timer)
+tabs.innerHTML=modes.map((x,k)=>'<button class="'+(m===k?'on':'')+'" onclick="show('+k+')">'+x+'</button>').join('')
+if(!m){let a=extra[shop],q=QUIZ_QUESTIONS[shop]
+panel.innerHTML='<div class=row><h2>Viva practice</h2><select aria-label="Workshop topic" onchange="shop=+this.value;show()">'+shops.map((x,k)=>'<option value="'+k+'" '+(shop===k?'selected':'')+'>'+x+'</option>').join('')+'</select></div><p>Shop '+(shop+1)+' of 8 · Tap a question to check your answer.</p>'+[[a[0],a[1]],[q.question,q.explanation],[a[2],a[3]]].map(x=>card(...x)).join('')+'<button class=go onclick="shop=(shop+1)%8;show()">Next shop · '+shops[(shop+1)%8]+' →</button>'}
+if(m===1)panel.innerHTML='<h2>Quick revision</h2>'+FLASHCARDS.map(x=>card(x.frontTitle,'<b>'+x.frontFormula+'</b><br>'+x.definition+'<br><br>'+x.examTip)).join('')
+if(m===2){let f=SCHEMATICS[fig];panel.innerHTML='<h2>'+f.label.split(': ')[1]+'</h2><div class="box scroll"><canvas id="sheet" width="840" height="280"></canvas></div><button onclick="fig=(fig+1)%3;show(2)">Next drawing →</button>';f.draw(sheet.getContext('2d'),840,280)}
+if(m===3)panel.innerHTML='<h2>Exam traps</h2>'+EXAM_TRAPS.map(x=>card(x.trapTitle,x.mistake+'<br><br><b>Correction</b> · '+x.fix)).join('')
+if(m===3)panel.querySelectorAll("details").forEach(d=>d.open=true)
+if(m===4)panel.innerHTML='<div class=box><h2>8 questions · 90 seconds</h2><p>Choose one answer per shop. Each correct answer earns one point. The clock runs across all eight questions. Leaving the quiz ends your attempt.</p><button class=go onclick="start()">Start quiz →</button></div>'
+}
+function card(t,a){return '<details><summary>'+t+'</summary><p>'+a+'</p></details>'}
+function start(){i=score=0;left=90;paused=false;ask();timer=setInterval(()=>{if(!paused){clock.textContent=--left+'s';if(!left)finish()}},1000)}
+function ask(){locked=false;let q=QUIZ_QUESTIONS[i];panel.innerHTML='<div class=row><b>'+(i+1)+'/8 · '+shops[i]+'</b><b id=clock>'+left+'s</b><button onclick="pauseQuiz(this)">Pause</button></div><progress max=8 value="'+i+'"></progress><div class=box id=question><b>'+q.question+'</b>'+q.options.map((x,k)=>'<button class=answer onclick="pick('+k+')">'+x+'</button>').join('')+'<div id=feedback aria-live=polite></div></div>'}
+function pauseQuiz(b){paused=!paused;question.hidden=paused;b.textContent=paused?'Resume':'Pause'}
+function pick(k){if(locked)return;locked=true;let q=QUIZ_QUESTIONS[i],ok=k===q.correctIndex;score+=+ok;document.querySelectorAll('.answer').forEach((b,n)=>{b.disabled=true;b.classList.add(n===q.correctIndex?'good':n===k?'bad':'other')});feedback.innerHTML='<p><b>'+(ok?'Correct. ':'Review. ')+'</b>'+q.explanation+'</p><button class=go onclick="++i===8?finish():ask()">'+(i===7?'See score':'Next →')+'</button>'}
+function finish(){clearInterval(timer);panel.innerHTML='<h2>'+(left?'Quiz complete':'Time’s up')+' · '+score+'/8</h2><button class=go onclick="start()">Try again</button>'+QUIZ_QUESTIONS.map(q=>card(q.question,q.options[q.correctIndex]+' · '+q.explanation)).join('')}
+show(3)
+</script></html>
